@@ -153,7 +153,6 @@ const MAPS = {
     gridColor: 'rgba(235, 64, 52, 0.78)',
     labelColor: '#ff6b6b',
     labelCenterColor: '#ffa657',
-    // Saliências metálicas baixas (mais fiéis ao jogo real, sem falsos bloqueios altos)
     domes: [
       { u0: 2.68, u1: 3.12, baseH: 0.73, peakH: 0.77, fill: '#9aa5b4' },
       { u0: 5.74, u1: 6.10, baseH: 0.60, peakH: 0.64, fill: '#9aa5b4' },
@@ -161,8 +160,12 @@ const MAPS = {
       { u0: 10.88, u1: 11.32, baseH: 0.73, peakH: 0.77, fill: '#9aa5b4' }
     ],
     trapezoid: { u0: 6.36, u1: 7.64, uTop0: 6.60, uTop1: 7.40, baseH: 0.60, peakH: 0.72, fill: '#cfd6e0' },
+    landmarks: [
+      { u: 4.5, h: 0.35, label: 'PLAT', color: '#ff6b6b', type: 'rect' },
+      { u: 7.0, h: 0.16, label: 'POÇO', color: '#ffa657', type: 'tri' },
+      { u: 9.5, h: 0.35, label: 'PLAT', color: '#ff6b6b', type: 'rect' }
+    ],
     drawUnder: (ctx, uToX, hToY) => {
-      // Funil laranja central sob a plataforma
       ctx.beginPath();
       ctx.moveTo(uToX(5.3), hToY(0.0));
       ctx.lineTo(uToX(8.7), hToY(0.0));
@@ -173,7 +176,6 @@ const MAPS = {
       ctx.fill();
     },
     drawOverlay: (ctx, uToX, hToY) => {
-      // Faixa amarela do poço central
       ctx.fillStyle = '#b57c26';
       ctx.fillRect(uToX(6.0), hToY(0.60), uToX(8.0) - uToX(6.0), hToY(0.44) - hToY(0.60));
       ctx.strokeStyle = '#e03e3e';
@@ -185,7 +187,6 @@ const MAPS = {
     name: 'Miramo Town A',
     widthU: 14,
     hToU: 1.55,
-    // Relevo ondulado de neve (lado A do vídeo)
     topPoly: [
       [0.00, 0.76], [0.90, 0.80], [2.00, 0.78], [2.85, 0.64],
       [3.70, 0.70], [4.60, 0.82], [5.70, 0.76], [6.60, 0.62],
@@ -203,13 +204,19 @@ const MAPS = {
     labelCenterColor: '#ffd166',
     domes: [],
     trapezoid: null,
+    // Referências visuais simplificadas na parte inferior (edite u e label conforme o jogo)
+    landmarks: [
+      { u: 1.5, h: 0.24, label: 'ARV', color: '#56d364', type: 'dot' },
+      { u: 4.2, h: 0.22, label: 'CASA', color: '#ffa657', type: 'rect' },
+      { u: 7.0, h: 0.16, label: 'GELO', color: '#79c0ff', type: 'tri' },
+      { u: 10.3, h: 0.24, label: 'POSTE', color: '#d2a8ff', type: 'rect' },
+      { u: 13.2, h: 0.24, label: 'CACHO', color: '#58a6ff', type: 'tri' }
+    ],
     drawUnder: (ctx, uToX, hToY) => {
-      // Coluna de cachoeira/gelo luminoso na ponta direita
       ctx.fillStyle = 'rgba(116, 204, 255, 0.25)';
       ctx.fillRect(uToX(12.85), hToY(1.35), uToX(13.55) - uToX(12.85), hToY(0.70) - hToY(1.35));
     },
     drawOverlay: (ctx, uToX, hToY, map) => {
-      // Camada superior grossa de neve acompanhando o relevo
       ctx.beginPath();
       map.topPoly.forEach(([u, hv], idx) => {
         if (idx === 0) ctx.moveTo(uToX(u), hToY(hv));
@@ -235,7 +242,6 @@ let state = {
   youU: 2.5,
   targetU: 10.5,
   windSpeed: 0,
-  // windDegMath: 0 = direita (3h), 90 = cima (12h), 180 = esquerda (9h), 270 = baixo (6h)
   windDeg: 0,
   mode: '70',
   windScale: 1.00,
@@ -653,6 +659,39 @@ function drawMap(activeRes) {
     mCtx.moveTo(x, yT);
     mCtx.lineTo(x, yB);
     mCtx.stroke();
+  }
+
+  // Referências visuais simplificadas (landmarks)
+  if (map.landmarks && map.landmarks.length) {
+    mCtx.save();
+    mCtx.font = '700 9px system-ui, sans-serif';
+    mCtx.textAlign = 'center';
+    for (const lm of map.landmarks) {
+      const x = uToX(lm.u);
+      const y = hToY(lm.h);
+      mCtx.fillStyle = lm.color || '#c9d1d9';
+
+      if (lm.type === 'rect') {
+        mCtx.fillRect(x - 5, y - 5, 10, 10);
+      } else if (lm.type === 'tri') {
+        mCtx.beginPath();
+        mCtx.moveTo(x, y - 6);
+        mCtx.lineTo(x - 6, y + 5);
+        mCtx.lineTo(x + 6, y + 5);
+        mCtx.closePath();
+        mCtx.fill();
+      } else {
+        mCtx.beginPath();
+        mCtx.arc(x, y, 4.5, 0, Math.PI * 2);
+        mCtx.fill();
+      }
+
+      if (lm.label) {
+        mCtx.fillStyle = 'rgba(230, 237, 243, 0.85)';
+        mCtx.fillText(lm.label, x, y + 15);
+      }
+    }
+    mCtx.restore();
   }
 
   // Rótulos 1..widthU acima de cada bloco
