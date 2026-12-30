@@ -181,7 +181,6 @@ const MAPS = {
     name: 'Miramo Town A',
     widthU: 14,
     hToU: 1.55,
-    // Curva de relevo detalhada baseada nos frames do jogo (picos, vales e cristas arredondadas)
     topPoly: [
       [0.00, 0.56], [0.55, 0.66], [1.15, 0.78], [1.80, 0.85], [2.40, 0.83],
       [3.05, 0.72], [3.65, 0.62], [4.25, 0.66], [4.90, 0.76], [5.45, 0.79],
@@ -201,7 +200,6 @@ const MAPS = {
     domes: [],
     trapezoid: null,
     drawUnder: (ctx, uToX, hToY) => {
-      // Feixe/cachoeira azul luminosa na encosta direita
       const x0 = uToX(12.25);
       const x1 = uToX(12.85);
       const grad = ctx.createLinearGradient(x0, 0, x1, 0);
@@ -212,7 +210,6 @@ const MAPS = {
       ctx.fillRect(x0, hToY(1.48), x1 - x0, hToY(0.74) - hToY(1.48));
     },
     drawOverlay: (ctx, uToX, hToY, map) => {
-      // 1) Faixa intermediária de rocha/cristal azul escuro abaixo da neve
       ctx.beginPath();
       map.topPoly.forEach(([u, hv], idx) => {
         const y = hToY(hv - 0.14);
@@ -231,7 +228,6 @@ const MAPS = {
       ctx.lineWidth = 1.4;
       ctx.stroke();
 
-      // 2) Camada superior espessa de neve com sombra suave na borda inferior
       ctx.beginPath();
       map.topPoly.forEach(([u, hv], idx) => {
         if (idx === 0) ctx.moveTo(uToX(u), hToY(hv));
@@ -253,7 +249,6 @@ const MAPS = {
       ctx.strokeStyle = '#8ec0eb';
       ctx.stroke();
 
-      // 3) Frisos sutis no gelo inferior para dar sensação de relevo facetado
       ctx.strokeStyle = 'rgba(130, 185, 240, 0.22)';
       ctx.lineWidth = 1.2;
       for (let u = 0.8; u < 13.6; u += 1.1) {
@@ -265,11 +260,11 @@ const MAPS = {
         ctx.stroke();
       }
     }
+  },
   seaofhero_b: {
     name: 'Sea Of Hero B',
     widthU: 14,
     hToU: 1.55,
-    // Muralha simétrica de tijolos (base da ponte)
     topPoly: buildSymmetricPoly([
       [0.00, 0.42], [0.95, 0.56], [2.45, 0.56],
       [2.65, 0.56], [5.85, 0.56], [7.00, 0.56]
@@ -283,28 +278,25 @@ const MAPS = {
     gridColor: 'rgba(74, 90, 43, 0.55)',
     labelColor: '#d2f0a0',
     labelCenterColor: '#ffd166',
-    // As 3 torres cônicas tratadas como obstáculos reais de colisão
     domes: [
-      { u0: 2.55, u1: 3.95, baseH: 0.56, peakH: 1.52, fill: '#f2b179' }, // Torre esquerda (laranja)
-      { u0: 6.30, u1: 7.70, baseH: 0.56, peakH: 1.48, fill: '#a9d98c' }, // Torre central (verde)
-      { u0: 10.05, u1: 11.45, baseH: 0.56, peakH: 1.52, fill: '#f2b179' } // Torre direita (laranja)
+      { u0: 2.55, u1: 3.95, baseH: 0.56, peakH: 1.52, fill: '#f2b179' },
+      { u0: 6.30, u1: 7.70, baseH: 0.56, peakH: 1.48, fill: '#a9d98c' },
+      { u0: 10.05, u1: 11.45, baseH: 0.56, peakH: 1.52, fill: '#f2b179' }
     ],
     trapezoid: null,
     drawUnder: (ctx, uToX, hToY) => {
-      // Bases cilíndricas das 3 torres
       ctx.fillStyle = '#5c6bc0';
       ctx.fillRect(uToX(2.65), hToY(0.56), uToX(3.85) - uToX(2.65), hToY(-0.08) - hToY(0.56));
       ctx.fillRect(uToX(6.40), hToY(0.56), uToX(7.60) - uToX(6.40), hToY(-0.08) - hToY(0.56));
       ctx.fillRect(uToX(10.15), hToY(0.56), uToX(11.35) - uToX(10.15), hToY(-0.08) - hToY(0.56));
     },
     drawOverlay: (ctx, uToX, hToY) => {
-      // Faixa decorativa na base das torres (efeito anel)
       ctx.fillStyle = '#c49aa8';
       ctx.fillRect(uToX(2.58), hToY(0.62), uToX(3.92) - uToX(2.58), hToY(0.50) - hToY(0.62));
       ctx.fillRect(uToX(6.33), hToY(0.62), uToX(7.67) - uToX(6.33), hToY(0.50) - hToY(0.62));
       ctx.fillRect(uToX(10.08), hToY(0.62), uToX(11.42) - uToX(10.08), hToY(0.50) - hToY(0.62));
     }
-  },
+  }
 };
 
 // Estado
@@ -696,7 +688,7 @@ function drawMap(activeRes) {
     mCtx.stroke();
   }
 
-  // Domos/saliências opcionais
+  // Domos/saliências/torres opcionais
   for (const d of map.domes) {
     mCtx.beginPath();
     const steps = 16;
