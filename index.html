@@ -6,39 +6,33 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0d1117">
-<title>Calculadora Aduka</title>
+<title>comida caseira - Pesquisa Google</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
 body{background:#0d1117;color:#e6edf3;font-family:system-ui,-apple-system,sans-serif;overflow-x:hidden}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:#161b22;border-bottom:1px solid #30363d}
-.topbar-left{display:flex;align-items:center;gap:10px}
-.app-title{font-weight:700;font-size:14px;color:#e6edf3;letter-spacing:0.2px}
-.app-title span{color:#58a6ff}
-.map-select{background:#0d1117;border:1px solid #30363d;color:#e6edf3;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;cursor:pointer;outline:none}
-.map-select:focus{border-color:#58a6ff}
+.topbar{display:flex;align-items:center;gap:8px;padding:5px 10px;background:#161b22;border-bottom:1px solid #30363d}
+.glogo{font-weight:700;font-size:15px;letter-spacing:-0.5px;cursor:pointer}
+.glogo span:nth-child(1){color:#4285F4}.glogo span:nth-child(2){color:#EA4335}.glogo span:nth-child(3){color:#FBBC05}.glogo span:nth-child(4){color:#4285F4}.glogo span:nth-child(5){color:#34A853}.glogo span:nth-child(6){color:#EA4335}
+.sbox{flex:1;background:#0d1117;border:1px solid #30363d;border-radius:16px;padding:3px 11px;font-size:12px;color:#c9d1d9;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
 .btn-top{background:#21262d;border:1px solid #30363d;color:#c9d1d9;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer}
 .btn-top:active{background:#30363d}
 #appPanel{padding:6px 8px;max-width:860px;margin:0 auto}
 .main-row{display:flex;flex-wrap:nowrap;gap:8px;align-items:stretch}
 .compass-card{width:178px;min-width:178px;background:#161b22;border:1px solid #21262d;border-radius:10px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
 .compass-wrap{position:relative;width:154px;height:154px;touch-action:none}
-#compassCanvas{width:154px;height:154px;display:block;cursor:crosshair}
+#compassCanvas{width:154px;height:154px;display:block;cursor:pointer;touch-action:none}
+#compassCanvas:active{cursor:grabbing}
 .wind-ctrl{width:100%;margin-top:2px}
-.wind-lbl{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#8b949e;margin-bottom:4px}
-.wind-lbl b{color:#58a6ff;font-size:12px}
-.deg-btns{display:flex;gap:3px}
-.deg-btn{background:#21262d;border:1px solid #30363d;color:#c9d1d9;border-radius:4px;padding:0 5px;font-size:10px;cursor:pointer;line-height:16px}
-.wind-row{display:flex;align-items:center;gap:4px}
-.wstep-btn{background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:6px;width:26px;min-width:26px;height:28px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
-.wstep-btn:active{background:#388bfd;border-color:#388bfd}
-input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:28px;background:transparent;cursor:pointer;touch-action:pan-x}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#30363d}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:#58a6ff;border:2px solid #e6edf3;margin-top:-7px;box-shadow:0 1px 4px rgba(0,0,0,0.5)}
-input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#30363d}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#58a6ff;border:2px solid #e6edf3;box-shadow:0 1px 4px rgba(0,0,0,0.5)}
+.wind-spacer{height:22px;width:100%}
+.wind-slider-wrap{position:relative;width:100%;height:26px;display:flex;align-items:center;touch-action:none;cursor:pointer;padding:0 6px}
+.wind-track-bg{width:100%;height:6px;background:#0d1117;border:1px solid #30363d;border-radius:4px;overflow:hidden;pointer-events:none}
+.wind-track-fill{height:100%;background:#58a6ff;width:0%;pointer-events:none}
+.wind-thumb{position:absolute;width:18px;height:18px;border-radius:50%;background:#58a6ff;border:2px solid #f0f6fc;top:50%;left:6px;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+.deg-btn{background:#21262d;border:1px solid #30363d;color:#c9d1d9;border-radius:4px;padding:0 6px;font-size:11px;cursor:pointer;line-height:18px;min-width:22px}
+.deg-btn:active{background:#30363d}
 .map-card{flex:1;min-width:0;background:#161b22;border:1px solid #21262d;border-radius:10px;padding:6px;display:flex;flex-direction:column;justify-content:space-between}
 .map-wrap{position:relative;width:100%;height:152px;touch-action:none}
-#mapCanvas{width:100%;height:100%;display:block;border-radius:6px;background:#090d13}
+#mapCanvas{width:100%;height:100%;display:block;border-radius:6px;background:#090d13;touch-action:none}
 .pbar-wrap{margin-top:5px;position:relative;height:18px;background:#0d1117;border:1px solid #30363d;border-radius:5px;overflow:hidden}
 .pbar-fill{height:100%;background:linear-gradient(90deg,#1f6f3d,#2ea043,#56d364);width:0%;transition:width 0.08s}
 .pbar-ticks{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-size:10px;font-weight:600;color:#e6edf3;pointer-events:none;text-shadow:0 1px 2px #000}
@@ -51,20 +45,25 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .dot{width:7px;height:7px;border-radius:50%;background:#3fb950;display:inline-block;margin-left:4px}
 .dot.hit{background:#f85149}
 .foot-row{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:11px;color:#8b949e;gap:6px;flex-wrap:wrap}
-.foot-btns{display:flex;gap:5px;align-items:center}
+.foot-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.wf-auto-lbl{display:inline-flex;align-items:center;gap:4px;background:#21262d;border:1px solid #30363d;border-radius:5px;padding:2px 6px;cursor:pointer;color:#c9d1d9}
+.wf-auto-lbl input{accent-color:#3fb950;cursor:pointer;width:13px;height:13px}
+.wf-auto-val{color:#3fb950;font-weight:700;font-size:11px}
+.wf-manual-box{display:inline-flex;align-items:center;gap:4px;transition:opacity 0.15s}
+.wf-manual-box.disabled{opacity:0.38;pointer-events:none}
+#disguisePanel{display:none;background:#fff;color:#202124;min-height:100vh;padding:16px;font-family:arial,sans-serif}
+.r-item{max-width:600px;margin-bottom:20px}
+.r-url{font-size:12px;color:#4d5156}
+.r-title{font-size:18px;color:#1a0dab;margin:2px 0;cursor:pointer}
+.r-desc{font-size:14px;color:#4d5156;line-height:1.4}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <div class="topbar-left">
-    <div class="app-title">Calculadora <span>Aduka</span></div>
-    <select id="mapSelect" class="map-select" onchange="changeMap(this.value)">
-      <option value="metamine_a">Meta Mine A</option>
-      <option value="miramo_a">Miramo Town A</option>
-      <option value="seaofhero_b">Sea Of Hero B</option>
-    </select>
-  </div>
+  <div class="glogo" onclick="toggleDisguise()"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+  <div class="sbox" onclick="toggleDisguise()"><span>comida caseira</span><span>🔍</span></div>
   <button class="btn-top" onclick="toggleFull()" title="Tela Cheia">⛶ Tela</button>
+  <button class="btn-top" onclick="toggleDisguise()">Receitas</button>
 </div>
 
 <div id="appPanel">
@@ -74,18 +73,12 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
         <canvas id="compassCanvas" width="308" height="308"></canvas>
       </div>
       <div class="wind-ctrl">
-        <div class="wind-lbl">
-          <span id="dirText">3h · 0°</span>
-          <div class="deg-btns">
-            <button class="deg-btn" onclick="stepAngle(-1)">-1°</button>
-            <button class="deg-btn" onclick="stepAngle(1)">+1°</button>
+        <div class="wind-spacer"></div>
+        <div class="wind-slider-wrap" id="windTrack" title="Clique ou arraste para ajustar o vento">
+          <div class="wind-track-bg">
+            <div class="wind-track-fill" id="windFill"></div>
           </div>
-          <b id="windText">Vento 0</b>
-        </div>
-        <div class="wind-row">
-          <button class="wstep-btn" onclick="stepWind(-1)" aria-label="Diminuir vento">−</button>
-          <input type="range" id="windSlider" min="0" max="26" step="1" value="0">
-          <button class="wstep-btn" onclick="stepWind(1)" aria-label="Aumentar vento">+</button>
+          <div class="wind-thumb" id="windThumb"></div>
         </div>
       </div>
     </div>
@@ -113,13 +106,38 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   <div class="foot-row">
     <div id="infoLine">Dist: <b>8.00</b> (→ Dir) · Alt: <b>+0.00</b></div>
     <div class="foot-btns">
-      <span>Fator Vento:</span>
-      <button class="deg-btn" onclick="adjWf(-0.05)">-</button>
-      <b id="wfText" style="color:#58a6ff">1.00x</b>
-      <button class="deg-btn" onclick="adjWf(0.05)">+</button>
+      <label class="wf-auto-lbl" title="Ligar/Desligar Fator de Vento Automático">
+        <input type="checkbox" id="autoWfCheck" checked onchange="toggleAutoWf(this.checked)">
+        <span>Auto</span>
+        <span class="wf-auto-val" id="autoWfVal">100</span>
+      </label>
+      <div class="wf-manual-box disabled" id="wfManualBox">
+        <span>Fator Vento:</span>
+        <button class="deg-btn" id="wfMinusBtn">-</button>
+        <b id="wfText" style="color:#58a6ff;min-width:26px;text-align:center;display:inline-block">100</b>
+        <button class="deg-btn" id="wfPlusBtn">+</button>
+      </div>
       <button class="btn-top" onclick="swapPins()">⇄ Inverter</button>
       <button class="btn-top" onclick="zeroWind()">Vento 0</button>
     </div>
+  </div>
+</div>
+
+<div id="disguisePanel" onclick="toggleDisguise()">
+  <div class="r-item">
+    <div class="r-url">tudogostoso.com.br › categorias › comida-caseira</div>
+    <div class="r-title">45 receitas de comida caseira fáceis e econômicas para o almoço</div>
+    <div class="r-desc">Confira opções clássicas de comida caseira: arroz soltinho, feijão temperado, frango ensopado, carne de panela com batatas e farofa crocante.</div>
+  </div>
+  <div class="r-item">
+    <div class="r-url">panelinha.com.br › home › cardapio-caseiro</div>
+    <div class="r-title">Cardápio de Comida Caseira Brasileira para a Semana Toda</div>
+    <div class="r-desc">Ideias práticas de pratos caseiros bem temperados para organizar o almoço e o jantar da família com ingredientes simples do dia a dia.</div>
+  </div>
+  <div class="r-item">
+    <div class="r-url">receitas.globo.com › tipos-de-prato › caseiro</div>
+    <div class="r-title">Bife acebolado, picadinho e escondidinho: clássicos de vó</div>
+    <div class="r-desc">Aprenda o passo a passo dos pratos tradicionais brasileiros com tempero caseiro autêntico. Toque em qualquer lugar para voltar.</div>
   </div>
 </div>
 
@@ -134,203 +152,25 @@ const TFULL = [
   {a:80,p:3.82},{a:79,p:3.87},{a:78,p:3.91},{a:77,p:3.95},{a:76,p:3.99},{a:74,p:3.92},{a:73,p:3.95}
 ];
 
-function buildSymmetricPoly(leftPts, widthU) {
-  const res = leftPts.slice();
-  for (let i = leftPts.length - 2; i >= 0; i--) {
-    res.push([widthU - leftPts[i][0], leftPts[i][1]]);
-  }
-  return res;
-}
-
-// === DICIONÁRIO MODULAR DE MAPAS ===
-const MAPS = {
-  metamine_a: {
-    name: 'Meta Mine A',
-    widthU: 14,
-    hToU: 1.55,
-    topPoly: buildSymmetricPoly([
-      [0.00, 0.85], [0.14, 1.00], [1.00, 1.00],
-      [1.22, 0.84], [1.80, 0.84], [2.00, 0.73],
-      [3.776, 0.73], [4.056, 1.00], [5.00, 1.00],
-      [5.68, 0.60], [6.00, 0.60], [7.00, 0.60]
-    ], 14),
-    botPoly: buildSymmetricPoly([
-      [0.00, 0.44], [1.00, 0.00], [3.60, 0.00],
-      [4.10, 0.25], [5.00, 0.25], [5.48, 0.00], [7.00, 0.00]
-    ], 14),
-    fillStyle: '#3b4252',
-    strokeStyle: '#e03e3e',
-    gridColor: 'rgba(235, 64, 52, 0.72)',
-    labelColor: '#ff6b6b',
-    labelCenterColor: '#ffa657',
-    domes: [
-      { u0: 2.68, u1: 3.12, baseH: 0.73, peakH: 0.77, fill: '#9aa5b4' },
-      { u0: 5.74, u1: 6.10, baseH: 0.60, peakH: 0.64, fill: '#9aa5b4' },
-      { u0: 7.90, u1: 8.26, baseH: 0.60, peakH: 0.64, fill: '#9aa5b4' },
-      { u0: 10.88, u1: 11.32, baseH: 0.73, peakH: 0.77, fill: '#9aa5b4' }
-    ],
-    trapezoid: { u0: 6.36, u1: 7.64, uTop0: 6.60, uTop1: 7.40, baseH: 0.60, peakH: 0.72, fill: '#cfd6e0' },
-    drawUnder: (ctx, uToX, hToY) => {
-      ctx.beginPath();
-      ctx.moveTo(uToX(5.3), hToY(0.0));
-      ctx.lineTo(uToX(8.7), hToY(0.0));
-      ctx.lineTo(uToX(8.0), hToY(-1.05));
-      ctx.lineTo(uToX(6.0), hToY(-1.05));
-      ctx.closePath();
-      ctx.fillStyle = '#5c2812';
-      ctx.fill();
-    },
-    drawOverlay: (ctx, uToX, hToY) => {
-      ctx.fillStyle = '#b57c26';
-      ctx.fillRect(uToX(6.0), hToY(0.60), uToX(8.0) - uToX(6.0), hToY(0.44) - hToY(0.60));
-      ctx.strokeStyle = '#e03e3e';
-      ctx.lineWidth = 1.6;
-      ctx.strokeRect(uToX(6.0), hToY(0.60), uToX(8.0) - uToX(6.0), hToY(0.44) - hToY(0.60));
-    }
-  },
-  miramo_a: {
-    name: 'Miramo Town A',
-    widthU: 14,
-    hToU: 1.55,
-    topPoly: [
-      [0.00, 0.56], [0.55, 0.66], [1.15, 0.78], [1.80, 0.85], [2.40, 0.83],
-      [3.05, 0.72], [3.65, 0.62], [4.25, 0.66], [4.90, 0.76], [5.45, 0.79],
-      [6.10, 0.72], [6.65, 0.66], [7.25, 0.72], [7.85, 0.83], [8.35, 0.88],
-      [8.95, 0.82], [9.55, 0.74], [10.15, 0.80], [10.75, 0.92], [11.25, 0.95],
-      [11.80, 0.86], [12.35, 0.76], [12.95, 0.74], [13.50, 0.79], [14.00, 0.82]
-    ],
-    botPoly: [
-      [0.00, -0.02], [2.40, -0.02], [4.60, -0.06], [7.00, -0.08],
-      [9.40, -0.06], [11.80, -0.02], [14.00, -0.02]
-    ],
-    fillStyle: '#1e3552',
-    strokeStyle: '#79c0ff',
-    gridColor: 'rgba(124, 196, 255, 0.32)',
-    labelColor: '#7cc4ff',
-    labelCenterColor: '#ffd166',
-    domes: [],
-    trapezoid: null,
-    drawUnder: (ctx, uToX, hToY) => {
-      const x0 = uToX(12.25);
-      const x1 = uToX(12.85);
-      const grad = ctx.createLinearGradient(x0, 0, x1, 0);
-      grad.addColorStop(0, 'rgba(88,166,255,0.0)');
-      grad.addColorStop(0.5, 'rgba(116,216,255,0.34)');
-      grad.addColorStop(1, 'rgba(88,166,255,0.0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(x0, hToY(1.48), x1 - x0, hToY(0.74) - hToY(1.48));
-    },
-    drawOverlay: (ctx, uToX, hToY, map) => {
-      ctx.beginPath();
-      map.topPoly.forEach(([u, hv], idx) => {
-        const y = hToY(hv - 0.14);
-        if (idx === 0) ctx.moveTo(uToX(u), y);
-        else ctx.lineTo(uToX(u), y);
-      });
-      for (let i = map.topPoly.length - 1; i >= 0; i--) {
-        const [u, hv] = map.topPoly[i];
-        const jag = ((i % 2 === 0) ? 0.38 : 0.48);
-        ctx.lineTo(uToX(u), hToY(hv - jag));
-      }
-      ctx.closePath();
-      ctx.fillStyle = '#2d4b73';
-      ctx.fill();
-      ctx.strokeStyle = '#15253a';
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-
-      ctx.beginPath();
-      map.topPoly.forEach(([u, hv], idx) => {
-        if (idx === 0) ctx.moveTo(uToX(u), hToY(hv));
-        else ctx.lineTo(uToX(u), hToY(hv));
-      });
-      for (let i = map.topPoly.length - 1; i >= 0; i--) {
-        const [u, hv] = map.topPoly[i];
-        const wave = ((i % 3 === 0) ? 0.21 : 0.16);
-        ctx.lineTo(uToX(u), hToY(hv - wave));
-      }
-      ctx.closePath();
-      const snowGrad = ctx.createLinearGradient(0, hToY(1.0), 0, hToY(0.45));
-      snowGrad.addColorStop(0, '#f0f7ff');
-      snowGrad.addColorStop(0.55, '#cfe3f7');
-      snowGrad.addColorStop(1, '#9abde0');
-      ctx.fillStyle = snowGrad;
-      ctx.fill();
-      ctx.lineWidth = 1.8;
-      ctx.strokeStyle = '#8ec0eb';
-      ctx.stroke();
-
-      ctx.strokeStyle = 'rgba(130, 185, 240, 0.22)';
-      ctx.lineWidth = 1.2;
-      for (let u = 0.8; u < 13.6; u += 1.1) {
-        const hTop = interpPoly(map.topPoly, u, map.widthU) - 0.22;
-        ctx.beginPath();
-        ctx.moveTo(uToX(u), hToY(hTop));
-        ctx.lineTo(uToX(u + 0.35), hToY(hTop - 0.28));
-        ctx.lineTo(uToX(u - 0.15), hToY(0.02));
-        ctx.stroke();
-      }
-    }
-  },
-  seaofhero_b: {
-    name: 'Sea Of Hero B',
-    widthU: 14,
-    hToU: 1.55,
-    topPoly: buildSymmetricPoly([
-      [0.00, 0.42], [0.95, 0.56], [2.45, 0.56],
-      [2.65, 0.56], [5.85, 0.56], [7.00, 0.56]
-    ], 14),
-    botPoly: buildSymmetricPoly([
-      [0.00, 0.10], [1.40, 0.02], [2.70, 0.02],
-      [3.30, 0.14], [4.90, 0.14], [5.50, 0.02], [7.00, 0.02]
-    ], 14),
-    fillStyle: '#b8cc82',
-    strokeStyle: '#4a5a2b',
-    gridColor: 'rgba(74, 90, 43, 0.55)',
-    labelColor: '#d2f0a0',
-    labelCenterColor: '#ffd166',
-    domes: [
-      { u0: 2.55, u1: 3.95, baseH: 0.56, peakH: 1.52, fill: '#f2b179' },
-      { u0: 6.30, u1: 7.70, baseH: 0.56, peakH: 1.48, fill: '#a9d98c' },
-      { u0: 10.05, u1: 11.45, baseH: 0.56, peakH: 1.52, fill: '#f2b179' }
-    ],
-    trapezoid: null,
-    drawUnder: (ctx, uToX, hToY) => {
-      ctx.fillStyle = '#5c6bc0';
-      ctx.fillRect(uToX(2.65), hToY(0.56), uToX(3.85) - uToX(2.65), hToY(-0.08) - hToY(0.56));
-      ctx.fillRect(uToX(6.40), hToY(0.56), uToX(7.60) - uToX(6.40), hToY(-0.08) - hToY(0.56));
-      ctx.fillRect(uToX(10.15), hToY(0.56), uToX(11.35) - uToX(10.15), hToY(-0.08) - hToY(0.56));
-    },
-    drawOverlay: (ctx, uToX, hToY) => {
-      ctx.fillStyle = '#c49aa8';
-      ctx.fillRect(uToX(2.58), hToY(0.62), uToX(3.92) - uToX(2.58), hToY(0.50) - hToY(0.62));
-      ctx.fillRect(uToX(6.33), hToY(0.62), uToX(7.67) - uToX(6.33), hToY(0.50) - hToY(0.62));
-      ctx.fillRect(uToX(10.08), hToY(0.62), uToX(11.42) - uToX(10.08), hToY(0.50) - hToY(0.62));
-    }
-  }
-};
-
 // Estado
 let state = {
-  mapId: 'metamine_a',
   youU: 2.5,
   targetU: 10.5,
   windSpeed: 0,
+  // windDeg: 0 = direita (3h), 90 = cima (12h), 180 = esquerda (9h), 270 = baixo (6h)
   windDeg: 0,
   mode: '70',
-  windScale: 1.00,
+  autoWf: true,
+  manualWf: 100, // 60 a 150 (passo de 1 em 1)
   draggingMap: null,
-  draggingCompass: false
+  draggingCompass: false,
+  draggingWind: false
 };
 
-function currentMap() {
-  return MAPS[state.mapId];
-}
-
-// === FÍSICA REAL DO GUNBOUND (CALIBRADA COM ADUKA) ===
+// === FÍSICA CALIBRADA DO GUNBOUND (ADUKA) ===
 const G_SIM = 1.0;
 const V_SCALE = 1.2675;
-const W_ACCEL = 0.0156;
+const W_ACCEL = 0.0090;
 
 function interpTable(arr, d) {
   if (d <= 0) return 0;
@@ -341,22 +181,57 @@ function interpTable(arr, d) {
   return arr[i] * (1 - f) + arr[i + 1] * f;
 }
 
+function interpFullTargetPower(d) {
+  if (d <= 1) return TFULL[1].p;
+  if (d >= 14) return TFULL[14].p;
+  const i = Math.floor(d);
+  const f = d - i;
+  return TFULL[i].p * (1 - f) + TFULL[i + 1].p * f;
+}
+
+// Fator de vento efetivo:
+// - Auto ON: calcula fator adaptativo pela direção/força do vento (manual desligado).
+// - Auto OFF: usa exclusivamente o valor manual 60..150 dividido por 100 (auto desligado).
+function getAutoWindScale(dirSign) {
+  if (state.windSpeed === 0) return 1.00;
+  const wRad = state.windDeg * Math.PI / 180;
+  const hAlign = Math.cos(wRad) * dirSign; // +1 a favor, -1 contra
+  const vAbs = Math.abs(Math.sin(wRad));   // 1 em 12h/6h
+  const wNorm = state.windSpeed / 26;
+
+  let factor = 1.00;
+  if (hAlign < 0) {
+    factor += (-hAlign) * (0.04 + 0.08 * wNorm);
+  } else {
+    factor -= hAlign * (0.02 + 0.02 * wNorm);
+  }
+  factor += vAbs * 0.04;
+  return Math.max(0.60, Math.min(1.50, factor));
+}
+
+function getEffectiveWindScale(dirSign) {
+  if (state.autoWf) return getAutoWindScale(dirSign);
+  return state.manualWf / 100;
+}
+
 function getPowerToVel(power) {
   return power * V_SCALE;
 }
 
-function simulateShot(power, angleDeg, dirSign, dyTarget, windSpd, windDegMath) {
+function simulateShot(power, angleDeg, dirSign, dyTarget, windSpd, windDegMath, windScaleOverride) {
   const rad = angleDeg * Math.PI / 180;
   const v0 = getPowerToVel(power);
-  let vx = dirSign * v0 * Math.cos(rad);
-  let vy = v0 * Math.sin(rad);
+  const vx = dirSign * v0 * Math.cos(rad);
+  const vy = v0 * Math.sin(rad);
 
   const wRad = windDegMath * Math.PI / 180;
-  const wf = W_ACCEL * state.windScale;
+  const wScale = (windScaleOverride !== undefined) ? windScaleOverride : getEffectiveWindScale(dirSign);
+  const wf = W_ACCEL * wScale;
   const ax = windSpd * wf * Math.cos(wRad);
   const ay = windSpd * wf * Math.sin(wRad) - G_SIM;
 
   const A = -0.5 * ay;
+  if (A <= 1e-5) return null;
   const B = -vy;
   const C = dyTarget;
   const disc = B * B - 4 * A * C;
@@ -368,14 +243,15 @@ function simulateShot(power, angleDeg, dirSign, dyTarget, windSpd, windDegMath) 
   return { distHit, tHit, vx, vy, ax, ay };
 }
 
-function solvePowerForAngle(angleDeg, targetDist, dirSign, dyTarget, windSpd, windDegMath) {
-  let lo = 0.05, hi = 4.35;
+function solvePowerForAngle(angleDeg, targetDist, dirSign, dyTarget, windSpd, windDegMath, windScaleOverride) {
+  const lo = 0.05, hi = 4.35;
   let bestP = null, bestErr = 999;
   const N = 60;
   let prevSim = null, prevP = lo;
+
   for (let i = 1; i <= N; i++) {
     const p = lo + (hi - lo) * (i / N);
-    const sim = simulateShot(p, angleDeg, dirSign, dyTarget, windSpd, windDegMath);
+    const sim = simulateShot(p, angleDeg, dirSign, dyTarget, windSpd, windDegMath, windScaleOverride);
     if (sim) {
       const err = Math.abs(sim.distHit - targetDist);
       if (err < bestErr) { bestErr = err; bestP = p; }
@@ -383,13 +259,13 @@ function solvePowerForAngle(angleDeg, targetDist, dirSign, dyTarget, windSpd, wi
         let a = prevP, b = p, fa = prevSim.distHit - targetDist;
         for (let k = 0; k < 22; k++) {
           const m = 0.5 * (a + b);
-          const sm = simulateShot(m, angleDeg, dirSign, dyTarget, windSpd, windDegMath);
+          const sm = simulateShot(m, angleDeg, dirSign, dyTarget, windSpd, windDegMath, windScaleOverride);
           if (!sm) break;
           const fm = sm.distHit - targetDist;
           if (fa * fm <= 0) { b = m; } else { a = m; fa = fm; }
         }
         const pExact = 0.5 * (a + b);
-        const sExact = simulateShot(pExact, angleDeg, dirSign, dyTarget, windSpd, windDegMath);
+        const sExact = simulateShot(pExact, angleDeg, dirSign, dyTarget, windSpd, windDegMath, windScaleOverride);
         if (sExact && Math.abs(sExact.distHit - targetDist) < 0.02) {
           return pExact;
         }
@@ -402,7 +278,7 @@ function solvePowerForAngle(angleDeg, targetDist, dirSign, dyTarget, windSpd, wi
 }
 
 function getV0TableOffset(mode, dist, baseAngle) {
-  const pSim0 = solvePowerForAngle(baseAngle, dist, 1, 0, 0, 0);
+  const pSim0 = solvePowerForAngle(baseAngle, dist, 1, 0, 0, 0, 1.0);
   if (!pSim0) return 0;
   let pTab = pSim0;
   if (mode === '50') pTab = interpTable(T50, dist);
@@ -412,40 +288,46 @@ function getV0TableOffset(mode, dist, baseAngle) {
 }
 
 function computeModeResult(mode, dist, dirSign, dyTarget) {
-  if (dist < 0.15) return { angle: 70, power: 0.10, ok: true, hitTerrain: false };
+  if (dist < 0.15) return { angle: 70, power: 0.10, simPower: 0.10, tHit: 0.5, ok: true, hitTerrain: false };
+
+  const wScale = getEffectiveWindScale(dirSign);
 
   if (mode === '50' || mode === '60' || mode === '70') {
-    let baseAngle = parseInt(mode, 10);
-    const offset = getV0TableOffset(mode, dist, baseAngle);
-    let p = solvePowerForAngle(baseAngle, dist, dirSign, dyTarget, state.windSpeed, state.windDeg);
+    const baseAngle = parseInt(mode, 10);
+    let offset = getV0TableOffset(mode, dist, baseAngle);
+    let p = solvePowerForAngle(baseAngle, dist, dirSign, dyTarget, state.windSpeed, state.windDeg, wScale);
 
     let usedAngle = baseAngle;
     if (p === null || p + offset > 4.00) {
       for (let a = baseAngle - 1; a >= 35; a--) {
-        const pa = solvePowerForAngle(a, dist, dirSign, dyTarget, state.windSpeed, state.windDeg);
-        if (pa !== null && pa + offset <= 3.98) {
+        const pa = solvePowerForAngle(a, dist, dirSign, dyTarget, state.windSpeed, state.windDeg, wScale);
+        if (pa !== null && pa <= 3.98) {
           usedAngle = a;
           p = pa;
+          offset = 0;
           break;
         }
       }
     }
-    if (p === null) return { angle: usedAngle, power: 4.00, ok: false, hitTerrain: false };
-    let finalP = Math.max(0.05, Math.min(4.00, p + offset));
-    const hit = checkTrajectoryCollision(finalP - offset, usedAngle, dirSign);
-    return { angle: usedAngle, power: finalP, simPower: finalP - offset, ok: true, hitTerrain: hit };
+    if (p === null) return { angle: usedAngle, power: 4.00, simPower: 4.00, tHit: 4, ok: false, hitTerrain: false };
+    const finalP = Math.max(0.05, Math.min(4.00, p + offset));
+    const simP = Math.max(0.05, finalP - offset);
+    const simInfo = simulateShot(simP, usedAngle, dirSign, dyTarget, state.windSpeed, state.windDeg, wScale);
+    const tHit = simInfo ? simInfo.tHit : 4.0;
+    const hit = checkTrajectoryCollision(simP, usedAngle, dirSign, tHit, wScale);
+    return { angle: usedAngle, power: finalP, simPower: simP, tHit, ok: true, hitTerrain: hit };
   } else {
     const dIdx = Math.max(1, Math.min(14, Math.round(dist)));
-    const targetFullP = TFULL[dIdx].p;
-    const refSim0 = solvePowerForAngle(TFULL[dIdx].a, dIdx, 1, 0, 0, 0) || targetFullP;
-    const fullOffset = targetFullP - refSim0;
+    const targetFullP = interpFullTargetPower(dist);
+    const refSim0 = solvePowerForAngle(TFULL[dIdx].a, dIdx, 1, 0, 0, 0, 1.0) || TFULL[dIdx].p;
+    const fullOffset = TFULL[dIdx].p - refSim0;
 
     let bestA = TFULL[dIdx].a;
     let bestP = targetFullP;
     let minDiff = 999;
 
     for (let a = 89; a >= 45; a--) {
-      const pa = solvePowerForAngle(a, dist, dirSign, dyTarget, state.windSpeed, state.windDeg);
+      const pa = solvePowerForAngle(a, dist, dirSign, dyTarget, state.windSpeed, state.windDeg, wScale);
       if (pa !== null) {
         const pAdj = pa + fullOffset;
         if (pAdj >= 2.50 && pAdj <= 4.00) {
@@ -458,13 +340,45 @@ function computeModeResult(mode, dist, dirSign, dyTarget) {
         }
       }
     }
-    const hit = checkTrajectoryCollision(bestP - fullOffset, bestA, dirSign);
-    return { angle: bestA, power: bestP, simPower: bestP - fullOffset, ok: true, hitTerrain: hit };
+    const simP = Math.max(0.05, bestP - fullOffset);
+    const simInfo = simulateShot(simP, bestA, dirSign, dyTarget, state.windSpeed, state.windDeg, wScale);
+    const tHit = simInfo ? simInfo.tHit : 6.0;
+    const hit = checkTrajectoryCollision(simP, bestA, dirSign, tHit, wScale);
+    return { angle: bestA, power: bestP, simPower: simP, tHit, ok: true, hitTerrain: hit };
   }
 }
 
-function interpPoly(poly, u, widthU) {
-  const uc = Math.max(0, Math.min(widthU, u));
+// === GEOMETRIA DO MAPA META MINE A ===
+const topLeft = [
+  [0.00, 0.83], [0.18, 1.00], [1.00, 1.00],
+  [1.22, 0.84], [1.80, 0.84], [2.00, 0.73],
+  [3.776, 0.73], [4.056, 1.00], [5.00, 1.00],
+  [5.68, 0.60], [6.00, 0.60], [7.00, 0.60]
+];
+const botLeft = [
+  [0.00, 0.44], [1.00, 0.00], [3.60, 0.00],
+  [4.10, 0.25], [5.00, 0.25], [5.48, 0.00], [7.00, 0.00]
+];
+
+function buildSymmetricPoly(leftPts) {
+  const res = leftPts.slice();
+  for (let i = leftPts.length - 2; i >= 0; i--) {
+    res.push([14.0 - leftPts[i][0], leftPts[i][1]]);
+  }
+  return res;
+}
+const TOP_POLY = buildSymmetricPoly(topLeft);
+const BOT_POLY = buildSymmetricPoly(botLeft);
+
+const DOMES = [
+  { u0: 2.60, u1: 3.18, baseH: 0.73, peakH: 0.84 },
+  { u0: 5.68, u1: 6.16, baseH: 0.60, peakH: 0.71 },
+  { u0: 7.84, u1: 8.32, baseH: 0.60, peakH: 0.71 },
+  { u0: 10.82, u1: 11.40, baseH: 0.73, peakH: 0.84 }
+];
+
+function interpPoly(poly, u) {
+  const uc = Math.max(0, Math.min(14, u));
   for (let i = 0; i < poly.length - 1; i++) {
     const [u0, h0] = poly[i];
     const [u1, h1] = poly[i + 1];
@@ -478,21 +392,15 @@ function interpPoly(poly, u, widthU) {
 }
 
 function getSurfaceH(u) {
-  const map = currentMap();
-  let h = interpPoly(map.topPoly, u, map.widthU);
-
-  if (map.trapezoid) {
-    const tr = map.trapezoid;
-    if (u > tr.u0 && u < tr.u1) {
-      let hm = tr.baseH;
-      if (u < tr.uTop0) hm = tr.baseH + ((u - tr.u0) / (tr.uTop0 - tr.u0)) * (tr.peakH - tr.baseH);
-      else if (u <= tr.uTop1) hm = tr.peakH;
-      else hm = tr.peakH - ((u - tr.uTop1) / (tr.u1 - tr.uTop1)) * (tr.peakH - tr.baseH);
-      if (hm > h) h = hm;
-    }
+  let h = interpPoly(TOP_POLY, u);
+  if (u > 6.36 && u < 7.64) {
+    let hm = 0.60;
+    if (u < 6.60) hm = 0.60 + ((u - 6.36) / 0.24) * 0.18;
+    else if (u <= 7.40) hm = 0.78;
+    else hm = 0.78 - ((u - 7.40) / 0.24) * 0.18;
+    if (hm > h) h = hm;
   }
-
-  for (const d of map.domes) {
+  for (const d of DOMES) {
     if (u > d.u0 && u < d.u1) {
       const mid = 0.5 * (d.u0 + d.u1);
       const r = 0.5 * (d.u1 - d.u0);
@@ -504,64 +412,53 @@ function getSurfaceH(u) {
   return h;
 }
 
-function checkTrajectoryCollision(simPower, angleDeg, dirSign) {
-  const map = currentMap();
+const H_TO_U = 1.55;
+
+function checkTrajectoryCollision(simPower, angleDeg, dirSign, tHit, wScale) {
   const rad = angleDeg * Math.PI / 180;
   const v0 = getPowerToVel(simPower);
   const vx = dirSign * v0 * Math.cos(rad);
   const vy = v0 * Math.sin(rad);
   const wRad = state.windDeg * Math.PI / 180;
-  const wf = W_ACCEL * state.windScale;
+  const wf = W_ACCEL * wScale;
   const ax = state.windSpeed * wf * Math.cos(wRad);
   const ay = state.windSpeed * wf * Math.sin(wRad) - G_SIM;
 
   const uStart = state.youU;
-  const yStart = getSurfaceH(uStart) * map.hToU + 0.12;
-  const distTotal = Math.abs(state.targetU - state.youU);
+  const yStart = getSurfaceH(uStart) * H_TO_U + 0.12;
+  const steps = 60;
 
-  for (let i = 1; i < 45; i++) {
-    const t = i * 0.08;
+  for (let i = 2; i < steps - 1; i++) {
+    const t = tHit * (i / steps);
     const dx = vx * t + 0.5 * ax * t * t;
-    if (dx * dirSign >= distTotal - 0.18) break;
     const uCur = uStart + dx;
-    if (uCur < 0 || uCur > map.widthU) continue;
+    if (uCur < 0 || uCur > 14) continue;
     const yCur = yStart + vy * t + 0.5 * ay * t * t;
-    const yTerr = getSurfaceH(uCur) * map.hToU;
+    const yTerr = getSurfaceH(uCur) * H_TO_U;
     if (yCur < yTerr - 0.02) return true;
   }
   return false;
 }
 
-// === BÚSSOLA LIVRE DE 360° ===
+// === BÚSSOLA 360° FLUIDA (CLIQUE DIRETO + ARRASTE 1:1) ===
 const cCanvas = document.getElementById('compassCanvas');
 const cCtx = cCanvas.getContext('2d');
-
-function mathDegToClockText(deg) {
-  const norm = ((deg % 360) + 360) % 360;
-  let clockFloat = ((90 - norm) / 30);
-  while (clockFloat <= 0) clockFloat += 12;
-  while (clockFloat > 12) clockFloat -= 12;
-  let h = Math.floor(clockFloat + 0.001);
-  let mins = Math.round((clockFloat - h) * 60);
-  if (mins === 60) { h += 1; mins = 0; }
-  if (h > 12) h -= 12;
-  if (h === 0) h = 12;
-  const hStr = mins === 0 ? `${h}h` : `${h}h${String(mins).padStart(2, '0')}`;
-  return `${hStr} (${Math.round(norm)}°)`;
-}
 
 function drawCompass() {
   const w = cCanvas.width, h = cCanvas.height;
   const cx = w / 2, cy = h / 2;
   const R = 104;
+  const centerR = 27;
   cCtx.clearRect(0, 0, w, h);
 
+  // Anel externo
   cCtx.beginPath();
   cCtx.arc(cx, cy, R, 0, Math.PI * 2);
   cCtx.strokeStyle = '#262e3a';
   cCtx.lineWidth = 2;
   cCtx.stroke();
 
+  // Marcações a cada 10° e horas a cada 30°
   for (let d = 0; d < 360; d += 10) {
     const rad = -d * Math.PI / 180;
     const isHour = (d % 30 === 0);
@@ -575,6 +472,7 @@ function drawCompass() {
     cCtx.stroke();
   }
 
+  // Rótulos 1h..12h
   cCtx.font = '600 20px system-ui, sans-serif';
   cCtx.textAlign = 'center';
   cCtx.textBaseline = 'middle';
@@ -582,68 +480,110 @@ function drawCompass() {
     const degMath = ((90 - hr * 30) % 360 + 360) % 360;
     const rad = -degMath * Math.PI / 180;
     const rl = R + 25;
-    let diff = Math.abs((((state.windDeg - degMath) % 360) + 540) % 360 - 180);
+    const diff = Math.abs((((state.windDeg - degMath) % 360) + 540) % 360 - 180);
     cCtx.fillStyle = diff <= 6 ? '#58a6ff' : '#8b949e';
     cCtx.fillText(hr + 'h', cx + rl * Math.cos(rad), cy + rl * Math.sin(rad));
   }
 
+  // Ponteiro fino livre de 360° saindo da borda do miolo central
   const pRad = -state.windDeg * Math.PI / 180;
+  const startX = cx + centerR * Math.cos(pRad);
+  const startY = cy + centerR * Math.sin(pRad);
   const tipR = R - 10;
+  const tx = cx + tipR * Math.cos(pRad);
+  const ty = cy + tipR * Math.sin(pRad);
+
   cCtx.beginPath();
-  cCtx.moveTo(cx, cy);
-  cCtx.lineTo(cx + tipR * Math.cos(pRad), cy + tipR * Math.sin(pRad));
+  cCtx.moveTo(startX, startY);
+  cCtx.lineTo(tx, ty);
   cCtx.strokeStyle = '#6cb6ff';
   cCtx.lineWidth = 4.5;
   cCtx.lineCap = 'round';
   cCtx.stroke();
 
+  // Bolinha na ponta no anel
+  const dotX = cx + R * Math.cos(pRad);
+  const dotY = cy + R * Math.sin(pRad);
   cCtx.beginPath();
-  cCtx.arc(cx + R * Math.cos(pRad), cy + R * Math.sin(pRad), 4.5, 0, Math.PI * 2);
+  cCtx.arc(dotX, dotY, 4.5, 0, Math.PI * 2);
   cCtx.fillStyle = '#58a6ff';
   cCtx.fill();
 
+  // Miolo central com o valor do vento
   cCtx.beginPath();
-  cCtx.arc(cx, cy, 9, 0, Math.PI * 2);
-  cCtx.fillStyle = '#161b22';
+  cCtx.arc(cx, cy, centerR, 0, Math.PI * 2);
+  cCtx.fillStyle = '#0d1117';
   cCtx.fill();
-  cCtx.lineWidth = 3.5;
-  cCtx.strokeStyle = '#e6edf3';
+  cCtx.lineWidth = 3;
+  cCtx.strokeStyle = state.windSpeed > 0 ? '#58a6ff' : '#6e7681';
   cCtx.stroke();
+
+  cCtx.font = '700 28px system-ui, sans-serif';
+  cCtx.fillStyle = state.windSpeed > 0 ? '#58a6ff' : '#e6edf3';
+  cCtx.textAlign = 'center';
+  cCtx.textBaseline = 'middle';
+  cCtx.fillText(String(state.windSpeed), cx, cy + 1);
 }
 
-function updateCompassFromPointer(e) {
+function setCompassFromPointer(e) {
   const rect = cCanvas.getBoundingClientRect();
-  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-  const dx = clientX - (rect.left + rect.width / 2);
-  const dy = clientY - (rect.top + rect.height / 2);
-  if (dx * dx + dy * dy < 16) return;
+  const dx = e.clientX - (rect.left + rect.width / 2);
+  const dy = e.clientY - (rect.top + rect.height / 2);
+  if (dx * dx + dy * dy < 36) return; // ignora toque bem no miolo central
   let deg = Math.atan2(-dy, dx) * 180 / Math.PI;
-  state.windDeg = ((Math.round(deg) % 360) + 360) % 360;
+  state.windDeg = ((deg % 360) + 360) % 360;
   updateAll();
 }
 
 cCanvas.addEventListener('pointerdown', (e) => {
   state.draggingCompass = true;
   cCanvas.setPointerCapture(e.pointerId);
-  updateCompassFromPointer(e);
+  setCompassFromPointer(e);
 });
+
 cCanvas.addEventListener('pointermove', (e) => {
-  if (state.draggingCompass) updateCompassFromPointer(e);
+  if (!state.draggingCompass) return;
+  setCompassFromPointer(e);
 });
+
 cCanvas.addEventListener('pointerup', () => { state.draggingCompass = false; });
+cCanvas.addEventListener('pointercancel', () => { state.draggingCompass = false; });
 
-function stepAngle(delta) {
-  state.windDeg = ((state.windDeg + delta) % 360 + 360) % 360;
-  updateAll();
+// === BARRA DE VENTO FLUIDA (CLIQUE DIRETO + ARRASTE 1:1) ===
+const windTrack = document.getElementById('windTrack');
+
+function setWindFromPointer(e) {
+  const rect = windTrack.getBoundingClientRect();
+  const usableW = Math.max(1, rect.width - 12);
+  const ratio = Math.max(0, Math.min(1, (e.clientX - (rect.left + 6)) / usableW));
+  const nextVal = Math.round(ratio * 26);
+  if (nextVal !== state.windSpeed) {
+    state.windSpeed = nextVal;
+    updateAll();
+  }
 }
 
-function stepWind(delta) {
-  state.windSpeed = Math.max(0, Math.min(26, state.windSpeed + delta));
-  updateAll();
+windTrack.addEventListener('pointerdown', (e) => {
+  state.draggingWind = true;
+  windTrack.setPointerCapture(e.pointerId);
+  setWindFromPointer(e);
+});
+
+windTrack.addEventListener('pointermove', (e) => {
+  if (!state.draggingWind) return;
+  setWindFromPointer(e);
+});
+
+windTrack.addEventListener('pointerup', () => { state.draggingWind = false; });
+windTrack.addEventListener('pointercancel', () => { state.draggingWind = false; });
+
+function updateWindBarUI() {
+  const pct = (state.windSpeed / 26) * 100;
+  document.getElementById('windFill').style.width = pct + '%';
+  document.getElementById('windThumb').style.left = `calc(6px + (100% - 12px) * ${state.windSpeed / 26})`;
 }
 
-// === RENDERIZAÇÃO DO MAPA ATIVO E PARÁBOLA ===
+// === RENDERIZAÇÃO DO MAPA META MINE A E PARÁBOLA ===
 const mCanvas = document.getElementById('mapCanvas');
 const mCtx = mCanvas.getContext('2d');
 
@@ -652,60 +592,68 @@ const MAP_TOP_Y = 126, MAP_SCALE_H = 66;
 
 function uToX(u) {
   const usable = mCanvas.width - MAP_PAD_L - MAP_PAD_R;
-  return MAP_PAD_L + (u / currentMap().widthU) * usable;
+  return MAP_PAD_L + (u / 14.0) * usable;
 }
 function xToU(x) {
-  const map = currentMap();
   const usable = mCanvas.width - MAP_PAD_L - MAP_PAD_R;
-  return Math.max(0.05, Math.min(map.widthU - 0.05, ((x - MAP_PAD_L) / usable) * map.widthU));
+  return Math.max(0.05, Math.min(13.95, ((x - MAP_PAD_L) / usable) * 14.0));
 }
 function hToY(h) {
   return MAP_TOP_Y + (1.0 - h) * MAP_SCALE_H;
 }
 
 function drawMap(activeRes) {
-  const map = currentMap();
   const w = mCanvas.width, h = mCanvas.height;
   mCtx.clearRect(0, 0, w, h);
 
-  if (map.drawUnder) map.drawUnder(mCtx, uToX, hToY, map);
-
-  // Corpo principal do terreno
+  // Funil laranja central sob a plataforma
   mCtx.beginPath();
-  map.topPoly.forEach(([u, hv], idx) => {
+  mCtx.moveTo(uToX(5.3), hToY(0.0));
+  mCtx.lineTo(uToX(8.7), hToY(0.0));
+  mCtx.lineTo(uToX(8.0), hToY(-1.05));
+  mCtx.lineTo(uToX(6.0), hToY(-1.05));
+  mCtx.closePath();
+  mCtx.fillStyle = '#5c2812';
+  mCtx.fill();
+
+  // Corpo principal da plataforma Meta Mine A
+  mCtx.beginPath();
+  TOP_POLY.forEach(([u, hv], idx) => {
     if (idx === 0) mCtx.moveTo(uToX(u), hToY(hv));
     else mCtx.lineTo(uToX(u), hToY(hv));
   });
-  for (let i = map.botPoly.length - 1; i >= 0; i--) {
-    mCtx.lineTo(uToX(map.botPoly[i][0]), hToY(map.botPoly[i][1]));
+  for (let i = BOT_POLY.length - 1; i >= 0; i--) {
+    mCtx.lineTo(uToX(BOT_POLY[i][0]), hToY(BOT_POLY[i][1]));
   }
   mCtx.closePath();
-  mCtx.fillStyle = map.fillStyle;
+  mCtx.fillStyle = '#3b4252';
   mCtx.fill();
   mCtx.lineWidth = 2.2;
-  mCtx.strokeStyle = map.strokeStyle;
+  mCtx.strokeStyle = '#e03e3e';
   mCtx.stroke();
 
-  if (map.drawOverlay) map.drawOverlay(mCtx, uToX, hToY, map);
+  // Faixa amarela do poço central
+  mCtx.fillStyle = '#b57c26';
+  mCtx.fillRect(uToX(6.0), hToY(0.60), uToX(8.0) - uToX(6.0), hToY(0.44) - hToY(0.60));
+  mCtx.strokeStyle = '#e03e3e';
+  mCtx.lineWidth = 1.6;
+  mCtx.strokeRect(uToX(6.0), hToY(0.60), uToX(8.0) - uToX(6.0), hToY(0.44) - hToY(0.60));
 
-  // Morro trapezoidal opcional (centro do Meta Mine A)
-  if (map.trapezoid) {
-    const tr = map.trapezoid;
-    mCtx.beginPath();
-    mCtx.moveTo(uToX(tr.u0), hToY(tr.baseH));
-    mCtx.lineTo(uToX(tr.uTop0), hToY(tr.peakH));
-    mCtx.lineTo(uToX(tr.uTop1), hToY(tr.peakH));
-    mCtx.lineTo(uToX(tr.u1), hToY(tr.baseH));
-    mCtx.closePath();
-    mCtx.fillStyle = tr.fill || '#cfd6e0';
-    mCtx.fill();
-    mCtx.strokeStyle = map.strokeStyle;
-    mCtx.lineWidth = 2;
-    mCtx.stroke();
-  }
+  // Morro trapezoidal central
+  mCtx.beginPath();
+  mCtx.moveTo(uToX(6.36), hToY(0.60));
+  mCtx.lineTo(uToX(6.60), hToY(0.78));
+  mCtx.lineTo(uToX(7.40), hToY(0.78));
+  mCtx.lineTo(uToX(7.64), hToY(0.60));
+  mCtx.closePath();
+  mCtx.fillStyle = '#cfd6e0';
+  mCtx.fill();
+  mCtx.strokeStyle = '#e03e3e';
+  mCtx.lineWidth = 2;
+  mCtx.stroke();
 
-  // Domos/saliências/torres opcionais
-  for (const d of map.domes) {
+  // 4 Domos semicirculares
+  for (const d of DOMES) {
     mCtx.beginPath();
     const steps = 16;
     for (let s = 0; s <= steps; s++) {
@@ -718,66 +666,64 @@ function drawMap(activeRes) {
       mCtx.lineTo(uToX(u), hToY(hd));
     }
     mCtx.closePath();
-    mCtx.fillStyle = d.fill || '#e6edf3';
+    mCtx.fillStyle = '#e6edf3';
     mCtx.fill();
-    mCtx.strokeStyle = map.strokeStyle;
-    mCtx.lineWidth = 1.6;
+    mCtx.strokeStyle = '#e03e3e';
+    mCtx.lineWidth = 1.8;
     mCtx.stroke();
   }
 
-  // Linhas divisórias verticais dos blocos
-  mCtx.strokeStyle = map.gridColor;
-  mCtx.lineWidth = 1.4;
-  for (let k = 1; k < map.widthU; k++) {
+  // Divisórias verticais
+  mCtx.strokeStyle = 'rgba(235, 64, 52, 0.78)';
+  mCtx.lineWidth = 1.5;
+  for (let k = 1; k <= 13; k++) {
     const x = uToX(k);
-    const yT = (state.mapId === 'metamine_a' && k === 7)
-      ? hToY(0.44)
-      : hToY(interpPoly(map.topPoly, k, map.widthU));
-    const yB = hToY(interpPoly(map.botPoly, k, map.widthU));
+    const yT = (k === 7) ? hToY(0.44) : hToY(interpPoly(TOP_POLY, k));
+    const yB = hToY(interpPoly(BOT_POLY, k));
     mCtx.beginPath();
     mCtx.moveTo(x, yT);
     mCtx.lineTo(x, yB);
     mCtx.stroke();
   }
 
-  // Rótulos 1..widthU acima de cada bloco
+  // Rótulos 1..14
   mCtx.font = '700 17px system-ui, sans-serif';
   mCtx.textAlign = 'center';
-  for (let b = 1; b <= map.widthU; b++) {
+  for (let b = 1; b <= 14; b++) {
     const uMid = b - 0.5;
-    const hRef = Math.max(getSurfaceH(uMid), 0.78);
-    mCtx.fillStyle = (b === 7 || b === 8) ? map.labelCenterColor : map.labelColor;
+    const hRef = Math.max(getSurfaceH(uMid), 0.76);
+    mCtx.fillStyle = (b === 7 || b === 8) ? '#ffa657' : '#ff6b6b';
     mCtx.fillText(String(b), uToX(uMid), hToY(hRef) - 18);
   }
 
-  // Trajetória parabólica
-  if (activeRes && activeRes.simPower) {
+  // Trajetória parabólica completa até o ponto de impacto (tHit)
+  if (activeRes && activeRes.simPower && activeRes.tHit) {
     const dirSign = state.targetU >= state.youU ? 1 : -1;
+    const wScale = getEffectiveWindScale(dirSign);
     const rad = activeRes.angle * Math.PI / 180;
     const v0 = getPowerToVel(activeRes.simPower);
     const vx = dirSign * v0 * Math.cos(rad);
     const vy = v0 * Math.sin(rad);
     const wRad = state.windDeg * Math.PI / 180;
-    const wf = W_ACCEL * state.windScale;
+    const wf = W_ACCEL * wScale;
     const ax = state.windSpeed * wf * Math.cos(wRad);
     const ay = state.windSpeed * wf * Math.sin(wRad) - G_SIM;
 
     const u0 = state.youU;
     const h0 = getSurfaceH(u0);
+    const steps = 64;
 
     mCtx.save();
     mCtx.beginPath();
     mCtx.setLineDash([6, 5]);
-    for (let s = 0; s <= 90; s++) {
-      const t = s * 0.08;
+    for (let s = 0; s <= steps; s++) {
+      const t = activeRes.tHit * (s / steps);
       const du = vx * t + 0.5 * ax * t * t;
       const dyU = vy * t + 0.5 * ay * t * t;
-      const uCur = u0 + du;
-      const xPx = uToX(uCur);
-      const yPx = hToY(h0) - dyU * (MAP_SCALE_H / map.hToU);
+      const xPx = uToX(u0 + du);
+      const yPx = hToY(h0) - dyU * (MAP_SCALE_H / H_TO_U);
       if (s === 0) mCtx.moveTo(xPx, yPx);
       else mCtx.lineTo(xPx, yPx);
-      if (s > 5 && Math.abs(du) > Math.abs(state.targetU - state.youU) + 0.3) break;
     }
     mCtx.strokeStyle = activeRes.hitTerrain ? '#f85149' : '#58a6ff';
     mCtx.lineWidth = 2.4;
@@ -815,8 +761,7 @@ function drawPin(u, color, label) {
 
 function mapPointerPos(e) {
   const rect = mCanvas.getBoundingClientRect();
-  const cx = e.touches ? e.touches[0].clientX : e.clientX;
-  return ((cx - rect.left) / rect.width) * mCanvas.width;
+  return ((e.clientX - rect.left) / rect.width) * mCanvas.width;
 }
 
 mCanvas.addEventListener('pointerdown', (e) => {
@@ -837,20 +782,65 @@ mCanvas.addEventListener('pointermove', (e) => {
   updateAll();
 });
 mCanvas.addEventListener('pointerup', () => { state.draggingMap = null; });
+mCanvas.addEventListener('pointercancel', () => { state.draggingMap = null; });
+
+// === BOTÕES DE FATOR DE VENTO MANUAL (60 A 150, DE 1 EM 1, COM SEGURAR PRESSIONADO) ===
+function adjWf(d) {
+  if (state.autoWf) return;
+  state.manualWf = Math.max(60, Math.min(150, state.manualWf + d));
+  updateAll();
+}
+
+function bindHoldButton(btnId, delta) {
+  const btn = document.getElementById(btnId);
+  let holdTimer = null;
+  let repeatTimer = null;
+
+  const stopHold = () => {
+    clearTimeout(holdTimer);
+    clearInterval(repeatTimer);
+    holdTimer = null;
+    repeatTimer = null;
+  };
+
+  btn.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    adjWf(delta);
+    holdTimer = setTimeout(() => {
+      repeatTimer = setInterval(() => adjWf(delta), 65);
+    }, 350);
+  });
+  btn.addEventListener('pointerup', stopHold);
+  btn.addEventListener('pointerleave', stopHold);
+  btn.addEventListener('pointercancel', stopHold);
+}
+
+bindHoldButton('wfMinusBtn', -1);
+bindHoldButton('wfPlusBtn', 1);
+
+function toggleAutoWf(checked) {
+  state.autoWf = checked;
+  document.getElementById('wfManualBox').classList.toggle('disabled', checked);
+  updateAll();
+}
 
 // === ATUALIZAÇÃO GERAL ===
 function updateAll() {
   drawCompass();
-
-  document.getElementById('dirText').textContent = mathDegToClockText(state.windDeg);
-  document.getElementById('windText').textContent = 'Vento ' + state.windSpeed;
-  document.getElementById('windSlider').value = state.windSpeed;
-  document.getElementById('wfText').textContent = state.windScale.toFixed(2) + 'x';
+  updateWindBarUI();
 
   const dist = Math.abs(state.targetU - state.youU);
   const dirSign = state.targetU >= state.youU ? 1 : -1;
   const dyH = getSurfaceH(state.targetU) - getSurfaceH(state.youU);
-  const dyU = dyH * currentMap().hToU;
+  const dyU = dyH * H_TO_U;
+
+  // Atualiza indicadores de Fator de Vento (Auto e Manual)
+  const autoPct = Math.round(getAutoWindScale(dirSign) * 100);
+  const autoValEl = document.getElementById('autoWfVal');
+  autoValEl.textContent = state.autoWf ? autoPct : 'OFF';
+  autoValEl.style.color = state.autoWf ? '#3fb950' : '#8b949e';
+  document.getElementById('wfText').textContent = state.manualWf;
+  document.getElementById('wfManualBox').classList.toggle('disabled', state.autoWf);
 
   const results = {};
   ['50', '60', '70', 'FULL'].forEach((m) => {
@@ -872,21 +862,6 @@ function updateAll() {
   drawMap(cur);
 }
 
-function changeMap(mapId) {
-  if (!MAPS[mapId]) return;
-  state.mapId = mapId;
-  const w = currentMap().widthU;
-  state.youU = Math.min(state.youU, w - 0.5);
-  state.targetU = Math.min(state.targetU, w - 0.5);
-  updateAll();
-}
-
-const windSlider = document.getElementById('windSlider');
-windSlider.addEventListener('input', (e) => {
-  state.windSpeed = parseInt(e.target.value, 10);
-  updateAll();
-});
-
 function selectMode(m) {
   state.mode = m;
   document.querySelectorAll('.mcard').forEach(c => {
@@ -907,9 +882,12 @@ function zeroWind() {
   updateAll();
 }
 
-function adjWf(d) {
-  state.windScale = Math.max(0.60, Math.min(1.50, +(state.windScale + d).toFixed(2)));
-  updateAll();
+function toggleDisguise() {
+  const app = document.getElementById('appPanel');
+  const dis = document.getElementById('disguisePanel');
+  const hidden = app.style.display === 'none';
+  app.style.display = hidden ? 'block' : 'none';
+  dis.style.display = hidden ? 'none' : 'block';
 }
 
 function toggleFull() {
@@ -919,6 +897,10 @@ function toggleFull() {
     document.exitFullscreen().catch(() => {});
   }
 }
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') toggleDisguise();
+});
 
 updateAll();
 </script>
