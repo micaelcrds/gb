@@ -6,13 +6,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0d1117">
-<title>Calculadora Aduka - Meta Mine A</title>
+<title>Calculadora Aduka</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
 body{background:#0d1117;color:#e6edf3;font-family:system-ui,-apple-system,sans-serif;overflow-x:hidden}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:#161b22;border-bottom:1px solid #30363d}
+.topbar-left{display:flex;align-items:center;gap:10px}
 .app-title{font-weight:700;font-size:14px;color:#e6edf3;letter-spacing:0.2px}
 .app-title span{color:#58a6ff}
+.map-select{background:#0d1117;border:1px solid #30363d;color:#e6edf3;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;cursor:pointer;outline:none}
+.map-select:focus{border-color:#58a6ff}
 .btn-top{background:#21262d;border:1px solid #30363d;color:#c9d1d9;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer}
 .btn-top:active{background:#30363d}
 #appPanel{padding:6px 8px;max-width:860px;margin:0 auto}
@@ -32,7 +35,6 @@ input[type=range]{width:100%;accent-color:#58a6ff;height:16px;cursor:pointer}
 .pbar-wrap{margin-top:5px;position:relative;height:18px;background:#0d1117;border:1px solid #30363d;border-radius:5px;overflow:hidden}
 .pbar-fill{height:100%;background:linear-gradient(90deg,#1f6f3d,#2ea043,#56d364);width:0%;transition:width 0.08s}
 .pbar-ticks{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-size:10px;font-weight:600;color:#e6edf3;pointer-events:none;text-shadow:0 1px 2px #000}
-.pbar-subticks{position:absolute;inset:0;pointer-events:none}
 .modes-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
 .mcard{background:#161b22;border:1px solid #21262d;border-radius:8px;padding:5px 7px;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
 .mcard.active{border-color:#388bfd;background:#132036}
@@ -47,7 +49,13 @@ input[type=range]{width:100%;accent-color:#58a6ff;height:16px;cursor:pointer}
 </head>
 <body>
 <div class="topbar">
-  <div class="app-title">Calculadora <span>Aduka</span> · Meta Mine A</div>
+  <div class="topbar-left">
+    <div class="app-title">Calculadora <span>Aduka</span></div>
+    <select id="mapSelect" class="map-select" onchange="changeMap(this.value)">
+      <option value="metamine_a">Meta Mine A</option>
+      <option value="miramo_a">Miramo Town A</option>
+    </select>
+  </div>
   <button class="btn-top" onclick="toggleFull()" title="Tela Cheia">⛶ Tela</button>
 </div>
 
@@ -114,8 +122,116 @@ const TFULL = [
   {a:80,p:3.82},{a:79,p:3.87},{a:78,p:3.91},{a:77,p:3.95},{a:76,p:3.99},{a:74,p:3.92},{a:73,p:3.95}
 ];
 
+function buildSymmetricPoly(leftPts, widthU) {
+  const res = leftPts.slice();
+  for (let i = leftPts.length - 2; i >= 0; i--) {
+    res.push([widthU - leftPts[i][0], leftPts[i][1]]);
+  }
+  return res;
+}
+
+// === DICIONÁRIO MODULAR DE MAPAS ===
+// Para adicionar novos mapas no futuro, basta criar uma nova entrada em MAPS
+// e adicionar uma <option> correspondente no <select id="mapSelect">.
+const MAPS = {
+  metamine_a: {
+    name: 'Meta Mine A',
+    widthU: 14,
+    hToU: 1.55,
+    topPoly: buildSymmetricPoly([
+      [0.00, 0.85], [0.14, 1.00], [1.00, 1.00],
+      [1.22, 0.84], [1.80, 0.84], [2.00, 0.73],
+      [3.776, 0.73], [4.056, 1.00], [5.00, 1.00],
+      [5.68, 0.60], [6.00, 0.60], [7.00, 0.60]
+    ], 14),
+    botPoly: buildSymmetricPoly([
+      [0.00, 0.44], [1.00, 0.00], [3.60, 0.00],
+      [4.10, 0.25], [5.00, 0.25], [5.48, 0.00], [7.00, 0.00]
+    ], 14),
+    fillStyle: '#3b4252',
+    strokeStyle: '#e03e3e',
+    gridColor: 'rgba(235, 64, 52, 0.78)',
+    labelColor: '#ff6b6b',
+    labelCenterColor: '#ffa657',
+    // Saliências metálicas baixas (mais fiéis ao jogo real, sem falsos bloqueios altos)
+    domes: [
+      { u0: 2.68, u1: 3.12, baseH: 0.73, peakH: 0.77, fill: '#9aa5b4' },
+      { u0: 5.74, u1: 6.10, baseH: 0.60, peakH: 0.64, fill: '#9aa5b4' },
+      { u0: 7.90, u1: 8.26, baseH: 0.60, peakH: 0.64, fill: '#9aa5b4' },
+      { u0: 10.88, u1: 11.32, baseH: 0.73, peakH: 0.77, fill: '#9aa5b4' }
+    ],
+    trapezoid: { u0: 6.36, u1: 7.64, uTop0: 6.60, uTop1: 7.40, baseH: 0.60, peakH: 0.72, fill: '#cfd6e0' },
+    drawUnder: (ctx, uToX, hToY) => {
+      // Funil laranja central sob a plataforma
+      ctx.beginPath();
+      ctx.moveTo(uToX(5.3), hToY(0.0));
+      ctx.lineTo(uToX(8.7), hToY(0.0));
+      ctx.lineTo(uToX(8.0), hToY(-1.05));
+      ctx.lineTo(uToX(6.0), hToY(-1.05));
+      ctx.closePath();
+      ctx.fillStyle = '#5c2812';
+      ctx.fill();
+    },
+    drawOverlay: (ctx, uToX, hToY) => {
+      // Faixa amarela do poço central
+      ctx.fillStyle = '#b57c26';
+      ctx.fillRect(uToX(6.0), hToY(0.60), uToX(8.0) - uToX(6.0), hToY(0.44) - hToY(0.60));
+      ctx.strokeStyle = '#e03e3e';
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(uToX(6.0), hToY(0.60), uToX(8.0) - uToX(6.0), hToY(0.44) - hToY(0.60));
+    }
+  },
+  miramo_a: {
+    name: 'Miramo Town A',
+    widthU: 14,
+    hToU: 1.55,
+    // Relevo ondulado de neve (lado A do vídeo)
+    topPoly: [
+      [0.00, 0.76], [0.90, 0.80], [2.00, 0.78], [2.85, 0.64],
+      [3.70, 0.70], [4.60, 0.82], [5.70, 0.76], [6.60, 0.62],
+      [7.70, 0.60], [8.80, 0.72], [9.85, 0.88], [10.80, 0.86],
+      [11.70, 0.74], [12.80, 0.70], [14.00, 0.74]
+    ],
+    botPoly: [
+      [0.00, 0.00], [3.00, 0.00], [5.50, -0.06], [8.50, -0.06],
+      [11.00, 0.00], [14.00, 0.00]
+    ],
+    fillStyle: '#284a6b',
+    strokeStyle: '#7cc4ff',
+    gridColor: 'rgba(124, 196, 255, 0.45)',
+    labelColor: '#7cc4ff',
+    labelCenterColor: '#ffd166',
+    domes: [],
+    trapezoid: null,
+    drawUnder: (ctx, uToX, hToY) => {
+      // Coluna de cachoeira/gelo luminoso na ponta direita
+      ctx.fillStyle = 'rgba(116, 204, 255, 0.25)';
+      ctx.fillRect(uToX(12.85), hToY(1.35), uToX(13.55) - uToX(12.85), hToY(0.70) - hToY(1.35));
+    },
+    drawOverlay: (ctx, uToX, hToY, map) => {
+      // Camada superior grossa de neve acompanhando o relevo
+      ctx.beginPath();
+      map.topPoly.forEach(([u, hv], idx) => {
+        if (idx === 0) ctx.moveTo(uToX(u), hToY(hv));
+        else ctx.lineTo(uToX(u), hToY(hv));
+      });
+      for (let i = map.topPoly.length - 1; i >= 0; i--) {
+        const [u, hv] = map.topPoly[i];
+        ctx.lineTo(uToX(u), hToY(hv - 0.16));
+      }
+      ctx.closePath();
+      ctx.fillStyle = '#dcebfa';
+      ctx.fill();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = '#99c9f0';
+      ctx.stroke();
+    }
+  }
+};
+
 // Estado
 let state = {
+  mapId: 'metamine_a',
   youU: 2.5,
   targetU: 10.5,
   windSpeed: 0,
@@ -127,7 +243,11 @@ let state = {
   draggingCompass: false
 };
 
-// === FÍSICA REAL DO GUNBOUND (EULER STEP-BY-STEP CALIBRADA COM ADUKA) ===
+function currentMap() {
+  return MAPS[state.mapId];
+}
+
+// === FÍSICA REAL DO GUNBOUND (CALIBRADA COM ADUKA) ===
 const G_SIM = 1.0;
 const V_SCALE = 1.2675;
 const W_ACCEL = 0.0156;
@@ -141,13 +261,13 @@ function interpTable(arr, d) {
   return arr[i] * (1 - f) + arr[i + 1] * f;
 }
 
-function getPowerToVel(power, angleDeg, distRef) {
+function getPowerToVel(power) {
   return power * V_SCALE;
 }
 
 function simulateShot(power, angleDeg, dirSign, dyTarget, windSpd, windDegMath) {
   const rad = angleDeg * Math.PI / 180;
-  const v0 = getPowerToVel(power, angleDeg);
+  const v0 = getPowerToVel(power);
   let vx = dirSign * v0 * Math.cos(rad);
   let vy = v0 * Math.sin(rad);
 
@@ -263,37 +383,8 @@ function computeModeResult(mode, dist, dirSign, dyTarget) {
   }
 }
 
-// === GEOMETRIA EXATA DO MAPA META MINE A ===
-const topLeft = [
-  [0.00, 0.83], [0.18, 1.00], [1.00, 1.00],
-  [1.22, 0.84], [1.80, 0.84], [2.00, 0.73],
-  [3.776, 0.73], [4.056, 1.00], [5.00, 1.00],
-  [5.68, 0.60], [6.00, 0.60], [7.00, 0.60]
-];
-const botLeft = [
-  [0.00, 0.44], [1.00, 0.00], [3.60, 0.00],
-  [4.10, 0.25], [5.00, 0.25], [5.48, 0.00], [7.00, 0.00]
-];
-
-function buildSymmetricPoly(leftPts) {
-  const res = leftPts.slice();
-  for (let i = leftPts.length - 2; i >= 0; i--) {
-    res.push([14.0 - leftPts[i][0], leftPts[i][1]]);
-  }
-  return res;
-}
-const TOP_POLY = buildSymmetricPoly(topLeft);
-const BOT_POLY = buildSymmetricPoly(botLeft);
-
-const DOMES = [
-  { u0: 2.60, u1: 3.18, baseH: 0.73, peakH: 0.84 },
-  { u0: 5.68, u1: 6.16, baseH: 0.60, peakH: 0.71 },
-  { u0: 7.84, u1: 8.32, baseH: 0.60, peakH: 0.71 },
-  { u0: 10.82, u1: 11.40, baseH: 0.73, peakH: 0.84 }
-];
-
-function interpPoly(poly, u) {
-  const uc = Math.max(0, Math.min(14, u));
+function interpPoly(poly, u, widthU) {
+  const uc = Math.max(0, Math.min(widthU, u));
   for (let i = 0; i < poly.length - 1; i++) {
     const [u0, h0] = poly[i];
     const [u1, h1] = poly[i + 1];
@@ -307,15 +398,21 @@ function interpPoly(poly, u) {
 }
 
 function getSurfaceH(u) {
-  let h = interpPoly(TOP_POLY, u);
-  if (u > 6.36 && u < 7.64) {
-    let hm = 0.60;
-    if (u < 6.60) hm = 0.60 + ((u - 6.36) / 0.24) * 0.18;
-    else if (u <= 7.40) hm = 0.78;
-    else hm = 0.78 - ((u - 7.40) / 0.24) * 0.18;
-    if (hm > h) h = hm;
+  const map = currentMap();
+  let h = interpPoly(map.topPoly, u, map.widthU);
+
+  if (map.trapezoid) {
+    const tr = map.trapezoid;
+    if (u > tr.u0 && u < tr.u1) {
+      let hm = tr.baseH;
+      if (u < tr.uTop0) hm = tr.baseH + ((u - tr.u0) / (tr.uTop0 - tr.u0)) * (tr.peakH - tr.baseH);
+      else if (u <= tr.uTop1) hm = tr.peakH;
+      else hm = tr.peakH - ((u - tr.uTop1) / (tr.u1 - tr.uTop1)) * (tr.peakH - tr.baseH);
+      if (hm > h) h = hm;
+    }
   }
-  for (const d of DOMES) {
+
+  for (const d of map.domes) {
     if (u > d.u0 && u < d.u1) {
       const mid = 0.5 * (d.u0 + d.u1);
       const r = 0.5 * (d.u1 - d.u0);
@@ -327,11 +424,10 @@ function getSurfaceH(u) {
   return h;
 }
 
-const H_TO_U = 1.55;
-
 function checkTrajectoryCollision(simPower, angleDeg, dirSign) {
+  const map = currentMap();
   const rad = angleDeg * Math.PI / 180;
-  const v0 = getPowerToVel(simPower, angleDeg);
+  const v0 = getPowerToVel(simPower);
   const vx = dirSign * v0 * Math.cos(rad);
   const vy = v0 * Math.sin(rad);
   const wRad = state.windDeg * Math.PI / 180;
@@ -340,7 +436,7 @@ function checkTrajectoryCollision(simPower, angleDeg, dirSign) {
   const ay = state.windSpeed * wf * Math.sin(wRad) - G_SIM;
 
   const uStart = state.youU;
-  const yStart = getSurfaceH(uStart) * H_TO_U + 0.12;
+  const yStart = getSurfaceH(uStart) * map.hToU + 0.12;
   const distTotal = Math.abs(state.targetU - state.youU);
 
   for (let i = 1; i < 45; i++) {
@@ -348,9 +444,9 @@ function checkTrajectoryCollision(simPower, angleDeg, dirSign) {
     const dx = vx * t + 0.5 * ax * t * t;
     if (dx * dirSign >= distTotal - 0.18) break;
     const uCur = uStart + dx;
-    if (uCur < 0 || uCur > 14) continue;
+    if (uCur < 0 || uCur > map.widthU) continue;
     const yCur = yStart + vy * t + 0.5 * ay * t * t;
-    const yTerr = getSurfaceH(uCur) * H_TO_U;
+    const yTerr = getSurfaceH(uCur) * map.hToU;
     if (yCur < yTerr - 0.02) return true;
   }
   return false;
@@ -413,21 +509,16 @@ function drawCompass() {
 
   const pRad = -state.windDeg * Math.PI / 180;
   const tipR = R - 10;
-  const tx = cx + tipR * Math.cos(pRad);
-  const ty = cy + tipR * Math.sin(pRad);
-
   cCtx.beginPath();
   cCtx.moveTo(cx, cy);
-  cCtx.lineTo(tx, ty);
+  cCtx.lineTo(cx + tipR * Math.cos(pRad), cy + tipR * Math.sin(pRad));
   cCtx.strokeStyle = '#6cb6ff';
   cCtx.lineWidth = 4.5;
   cCtx.lineCap = 'round';
   cCtx.stroke();
 
-  const dotX = cx + R * Math.cos(pRad);
-  const dotY = cy + R * Math.sin(pRad);
   cCtx.beginPath();
-  cCtx.arc(dotX, dotY, 4.5, 0, Math.PI * 2);
+  cCtx.arc(cx + R * Math.cos(pRad), cy + R * Math.sin(pRad), 4.5, 0, Math.PI * 2);
   cCtx.fillStyle = '#58a6ff';
   cCtx.fill();
 
@@ -448,8 +539,7 @@ function updateCompassFromPointer(e) {
   const dy = clientY - (rect.top + rect.height / 2);
   if (dx * dx + dy * dy < 16) return;
   let deg = Math.atan2(-dy, dx) * 180 / Math.PI;
-  deg = ((Math.round(deg) % 360) + 360) % 360;
-  state.windDeg = deg;
+  state.windDeg = ((Math.round(deg) % 360) + 360) % 360;
   updateAll();
 }
 
@@ -468,7 +558,7 @@ function stepAngle(delta) {
   updateAll();
 }
 
-// === RENDERIZAÇÃO DO MAPA META MINE A E PARÁBOLA ===
+// === RENDERIZAÇÃO DO MAPA ATIVO E PARÁBOLA ===
 const mCanvas = document.getElementById('mapCanvas');
 const mCtx = mCanvas.getContext('2d');
 
@@ -477,63 +567,60 @@ const MAP_TOP_Y = 126, MAP_SCALE_H = 66;
 
 function uToX(u) {
   const usable = mCanvas.width - MAP_PAD_L - MAP_PAD_R;
-  return MAP_PAD_L + (u / 14.0) * usable;
+  return MAP_PAD_L + (u / currentMap().widthU) * usable;
 }
 function xToU(x) {
+  const map = currentMap();
   const usable = mCanvas.width - MAP_PAD_L - MAP_PAD_R;
-  return Math.max(0.05, Math.min(13.95, ((x - MAP_PAD_L) / usable) * 14.0));
+  return Math.max(0.05, Math.min(map.widthU - 0.05, ((x - MAP_PAD_L) / usable) * map.widthU));
 }
 function hToY(h) {
   return MAP_TOP_Y + (1.0 - h) * MAP_SCALE_H;
 }
 
 function drawMap(activeRes) {
+  const map = currentMap();
   const w = mCanvas.width, h = mCanvas.height;
   mCtx.clearRect(0, 0, w, h);
 
-  mCtx.beginPath();
-  mCtx.moveTo(uToX(5.3), hToY(0.0));
-  mCtx.lineTo(uToX(8.7), hToY(0.0));
-  mCtx.lineTo(uToX(8.0), hToY(-1.05));
-  mCtx.lineTo(uToX(6.0), hToY(-1.05));
-  mCtx.closePath();
-  mCtx.fillStyle = '#5c2812';
-  mCtx.fill();
+  if (map.drawUnder) map.drawUnder(mCtx, uToX, hToY, map);
 
+  // Corpo principal do terreno
   mCtx.beginPath();
-  TOP_POLY.forEach(([u, hv], idx) => {
+  map.topPoly.forEach(([u, hv], idx) => {
     if (idx === 0) mCtx.moveTo(uToX(u), hToY(hv));
     else mCtx.lineTo(uToX(u), hToY(hv));
   });
-  for (let i = BOT_POLY.length - 1; i >= 0; i--) {
-    mCtx.lineTo(uToX(BOT_POLY[i][0]), hToY(BOT_POLY[i][1]));
+  for (let i = map.botPoly.length - 1; i >= 0; i--) {
+    mCtx.lineTo(uToX(map.botPoly[i][0]), hToY(map.botPoly[i][1]));
   }
   mCtx.closePath();
-  mCtx.fillStyle = '#3b4252';
+  mCtx.fillStyle = map.fillStyle;
   mCtx.fill();
   mCtx.lineWidth = 2.2;
-  mCtx.strokeStyle = '#e03e3e';
+  mCtx.strokeStyle = map.strokeStyle;
   mCtx.stroke();
 
-  mCtx.fillStyle = '#b57c26';
-  mCtx.fillRect(uToX(6.0), hToY(0.60), uToX(8.0) - uToX(6.0), hToY(0.44) - hToY(0.60));
-  mCtx.strokeStyle = '#e03e3e';
-  mCtx.lineWidth = 1.6;
-  mCtx.strokeRect(uToX(6.0), hToY(0.60), uToX(8.0) - uToX(6.0), hToY(0.44) - hToY(0.60));
+  if (map.drawOverlay) map.drawOverlay(mCtx, uToX, hToY, map);
 
-  mCtx.beginPath();
-  mCtx.moveTo(uToX(6.36), hToY(0.60));
-  mCtx.lineTo(uToX(6.60), hToY(0.78));
-  mCtx.lineTo(uToX(7.40), hToY(0.78));
-  mCtx.lineTo(uToX(7.64), hToY(0.60));
-  mCtx.closePath();
-  mCtx.fillStyle = '#cfd6e0';
-  mCtx.fill();
-  mCtx.strokeStyle = '#e03e3e';
-  mCtx.lineWidth = 2;
-  mCtx.stroke();
+  // Morro trapezoidal opcional (ex: centro do Meta Mine A)
+  if (map.trapezoid) {
+    const tr = map.trapezoid;
+    mCtx.beginPath();
+    mCtx.moveTo(uToX(tr.u0), hToY(tr.baseH));
+    mCtx.lineTo(uToX(tr.uTop0), hToY(tr.peakH));
+    mCtx.lineTo(uToX(tr.uTop1), hToY(tr.peakH));
+    mCtx.lineTo(uToX(tr.u1), hToY(tr.baseH));
+    mCtx.closePath();
+    mCtx.fillStyle = tr.fill || '#cfd6e0';
+    mCtx.fill();
+    mCtx.strokeStyle = map.strokeStyle;
+    mCtx.lineWidth = 2;
+    mCtx.stroke();
+  }
 
-  for (const d of DOMES) {
+  // Domos/saliências opcionais
+  for (const d of map.domes) {
     mCtx.beginPath();
     const steps = 16;
     for (let s = 0; s <= steps; s++) {
@@ -546,38 +633,43 @@ function drawMap(activeRes) {
       mCtx.lineTo(uToX(u), hToY(hd));
     }
     mCtx.closePath();
-    mCtx.fillStyle = '#e6edf3';
+    mCtx.fillStyle = d.fill || '#e6edf3';
     mCtx.fill();
-    mCtx.strokeStyle = '#e03e3e';
-    mCtx.lineWidth = 1.8;
+    mCtx.strokeStyle = map.strokeStyle;
+    mCtx.lineWidth = 1.6;
     mCtx.stroke();
   }
 
-  mCtx.strokeStyle = 'rgba(235, 64, 52, 0.78)';
+  // Linhas divisórias verticais dos blocos
+  mCtx.strokeStyle = map.gridColor;
   mCtx.lineWidth = 1.5;
-  for (let k = 1; k <= 13; k++) {
+  for (let k = 1; k < map.widthU; k++) {
     const x = uToX(k);
-    const yT = (k === 7) ? hToY(0.44) : hToY(interpPoly(TOP_POLY, k));
-    const yB = hToY(interpPoly(BOT_POLY, k));
+    const yT = (state.mapId === 'metamine_a' && k === 7)
+      ? hToY(0.44)
+      : hToY(interpPoly(map.topPoly, k, map.widthU));
+    const yB = hToY(interpPoly(map.botPoly, k, map.widthU));
     mCtx.beginPath();
     mCtx.moveTo(x, yT);
     mCtx.lineTo(x, yB);
     mCtx.stroke();
   }
 
+  // Rótulos 1..widthU acima de cada bloco
   mCtx.font = '700 17px system-ui, sans-serif';
   mCtx.textAlign = 'center';
-  for (let b = 1; b <= 14; b++) {
+  for (let b = 1; b <= map.widthU; b++) {
     const uMid = b - 0.5;
     const hRef = Math.max(getSurfaceH(uMid), 0.76);
-    mCtx.fillStyle = (b === 7 || b === 8) ? '#ffa657' : '#ff6b6b';
+    mCtx.fillStyle = (b === 7 || b === 8) ? map.labelCenterColor : map.labelColor;
     mCtx.fillText(String(b), uToX(uMid), hToY(hRef) - 18);
   }
 
+  // Trajetória parabólica
   if (activeRes && activeRes.simPower) {
     const dirSign = state.targetU >= state.youU ? 1 : -1;
     const rad = activeRes.angle * Math.PI / 180;
-    const v0 = getPowerToVel(activeRes.simPower, activeRes.angle);
+    const v0 = getPowerToVel(activeRes.simPower);
     const vx = dirSign * v0 * Math.cos(rad);
     const vy = v0 * Math.sin(rad);
     const wRad = state.windDeg * Math.PI / 180;
@@ -597,7 +689,7 @@ function drawMap(activeRes) {
       const dyU = vy * t + 0.5 * ay * t * t;
       const uCur = u0 + du;
       const xPx = uToX(uCur);
-      const yPx = hToY(h0) - dyU * (MAP_SCALE_H / H_TO_U);
+      const yPx = hToY(h0) - dyU * (MAP_SCALE_H / map.hToU);
       if (s === 0) mCtx.moveTo(xPx, yPx);
       else mCtx.lineTo(xPx, yPx);
       if (s > 5 && Math.abs(du) > Math.abs(state.targetU - state.youU) + 0.3) break;
@@ -673,7 +765,7 @@ function updateAll() {
   const dist = Math.abs(state.targetU - state.youU);
   const dirSign = state.targetU >= state.youU ? 1 : -1;
   const dyH = getSurfaceH(state.targetU) - getSurfaceH(state.youU);
-  const dyU = dyH * H_TO_U;
+  const dyU = dyH * currentMap().hToU;
 
   const results = {};
   ['50', '60', '70', 'FULL'].forEach((m) => {
@@ -693,6 +785,15 @@ function updateAll() {
     `Dist: <b>${dist.toFixed(2)}</b> (${dirLbl}) · Alt: <b>${signAlt}${dyH.toFixed(2)}</b>`;
 
   drawMap(cur);
+}
+
+function changeMap(mapId) {
+  if (!MAPS[mapId]) return;
+  state.mapId = mapId;
+  const w = currentMap().widthU;
+  state.youU = Math.min(state.youU, w - 0.5);
+  state.targetU = Math.min(state.targetU, w - 0.5);
+  updateAll();
 }
 
 document.getElementById('windSlider').addEventListener('input', (e) => {
@@ -737,4 +838,3 @@ updateAll();
 </script>
 </body>
 </html>
-```[cite: 1]
