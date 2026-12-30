@@ -131,8 +131,6 @@ function buildSymmetricPoly(leftPts, widthU) {
 }
 
 // === DICIONÁRIO MODULAR DE MAPAS ===
-// Para adicionar novos mapas no futuro, basta criar uma nova entrada em MAPS
-// e adicionar uma <option> correspondente no <select id="mapSelect">.
 const MAPS = {
   metamine_a: {
     name: 'Meta Mine A',
@@ -150,7 +148,7 @@ const MAPS = {
     ], 14),
     fillStyle: '#3b4252',
     strokeStyle: '#e03e3e',
-    gridColor: 'rgba(235, 64, 52, 0.78)',
+    gridColor: 'rgba(235, 64, 52, 0.72)',
     labelColor: '#ff6b6b',
     labelCenterColor: '#ffa657',
     domes: [
@@ -160,11 +158,6 @@ const MAPS = {
       { u0: 10.88, u1: 11.32, baseH: 0.73, peakH: 0.77, fill: '#9aa5b4' }
     ],
     trapezoid: { u0: 6.36, u1: 7.64, uTop0: 6.60, uTop1: 7.40, baseH: 0.60, peakH: 0.72, fill: '#cfd6e0' },
-    landmarks: [
-      { u: 4.5, h: 0.35, label: 'PLAT', color: '#ff6b6b', type: 'rect' },
-      { u: 7.0, h: 0.16, label: 'POÇO', color: '#ffa657', type: 'tri' },
-      { u: 9.5, h: 0.35, label: 'PLAT', color: '#ff6b6b', type: 'rect' }
-    ],
     drawUnder: (ctx, uToX, hToY) => {
       ctx.beginPath();
       ctx.moveTo(uToX(5.3), hToY(0.0));
@@ -187,36 +180,57 @@ const MAPS = {
     name: 'Miramo Town A',
     widthU: 14,
     hToU: 1.55,
+    // Curva de relevo detalhada baseada nos frames do jogo (picos, vales e cristas arredondadas)
     topPoly: [
-      [0.00, 0.76], [0.90, 0.80], [2.00, 0.78], [2.85, 0.64],
-      [3.70, 0.70], [4.60, 0.82], [5.70, 0.76], [6.60, 0.62],
-      [7.70, 0.60], [8.80, 0.72], [9.85, 0.88], [10.80, 0.86],
-      [11.70, 0.74], [12.80, 0.70], [14.00, 0.74]
+      [0.00, 0.56], [0.55, 0.66], [1.15, 0.78], [1.80, 0.85], [2.40, 0.83],
+      [3.05, 0.72], [3.65, 0.62], [4.25, 0.66], [4.90, 0.76], [5.45, 0.79],
+      [6.10, 0.72], [6.65, 0.66], [7.25, 0.72], [7.85, 0.83], [8.35, 0.88],
+      [8.95, 0.82], [9.55, 0.74], [10.15, 0.80], [10.75, 0.92], [11.25, 0.95],
+      [11.80, 0.86], [12.35, 0.76], [12.95, 0.74], [13.50, 0.79], [14.00, 0.82]
     ],
     botPoly: [
-      [0.00, 0.00], [3.00, 0.00], [5.50, -0.06], [8.50, -0.06],
-      [11.00, 0.00], [14.00, 0.00]
+      [0.00, -0.02], [2.40, -0.02], [4.60, -0.06], [7.00, -0.08],
+      [9.40, -0.06], [11.80, -0.02], [14.00, -0.02]
     ],
-    fillStyle: '#284a6b',
-    strokeStyle: '#7cc4ff',
-    gridColor: 'rgba(124, 196, 255, 0.45)',
+    fillStyle: '#1e3552',
+    strokeStyle: '#79c0ff',
+    gridColor: 'rgba(124, 196, 255, 0.32)',
     labelColor: '#7cc4ff',
     labelCenterColor: '#ffd166',
     domes: [],
     trapezoid: null,
-    // Referências visuais simplificadas na parte inferior (edite u e label conforme o jogo)
-    landmarks: [
-      { u: 1.5, h: 0.24, label: 'ARV', color: '#56d364', type: 'dot' },
-      { u: 4.2, h: 0.22, label: 'CASA', color: '#ffa657', type: 'rect' },
-      { u: 7.0, h: 0.16, label: 'GELO', color: '#79c0ff', type: 'tri' },
-      { u: 10.3, h: 0.24, label: 'POSTE', color: '#d2a8ff', type: 'rect' },
-      { u: 13.2, h: 0.24, label: 'CACHO', color: '#58a6ff', type: 'tri' }
-    ],
     drawUnder: (ctx, uToX, hToY) => {
-      ctx.fillStyle = 'rgba(116, 204, 255, 0.25)';
-      ctx.fillRect(uToX(12.85), hToY(1.35), uToX(13.55) - uToX(12.85), hToY(0.70) - hToY(1.35));
+      // Feixe/cachoeira azul luminosa na encosta direita
+      const x0 = uToX(12.25);
+      const x1 = uToX(12.85);
+      const grad = ctx.createLinearGradient(x0, 0, x1, 0);
+      grad.addColorStop(0, 'rgba(88,166,255,0.0)');
+      grad.addColorStop(0.5, 'rgba(116,216,255,0.34)');
+      grad.addColorStop(1, 'rgba(88,166,255,0.0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x0, hToY(1.48), x1 - x0, hToY(0.74) - hToY(1.48));
     },
     drawOverlay: (ctx, uToX, hToY, map) => {
+      // 1) Faixa intermediária de rocha/cristal azul escuro abaixo da neve
+      ctx.beginPath();
+      map.topPoly.forEach(([u, hv], idx) => {
+        const y = hToY(hv - 0.14);
+        if (idx === 0) ctx.moveTo(uToX(u), y);
+        else ctx.lineTo(uToX(u), y);
+      });
+      for (let i = map.topPoly.length - 1; i >= 0; i--) {
+        const [u, hv] = map.topPoly[i];
+        const jag = ((i % 2 === 0) ? 0.38 : 0.48);
+        ctx.lineTo(uToX(u), hToY(hv - jag));
+      }
+      ctx.closePath();
+      ctx.fillStyle = '#2d4b73';
+      ctx.fill();
+      ctx.strokeStyle = '#15253a';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // 2) Camada superior espessa de neve com sombra suave na borda inferior
       ctx.beginPath();
       map.topPoly.forEach(([u, hv], idx) => {
         if (idx === 0) ctx.moveTo(uToX(u), hToY(hv));
@@ -224,14 +238,31 @@ const MAPS = {
       });
       for (let i = map.topPoly.length - 1; i >= 0; i--) {
         const [u, hv] = map.topPoly[i];
-        ctx.lineTo(uToX(u), hToY(hv - 0.16));
+        const wave = ((i % 3 === 0) ? 0.21 : 0.16);
+        ctx.lineTo(uToX(u), hToY(hv - wave));
       }
       ctx.closePath();
-      ctx.fillStyle = '#dcebfa';
+      const snowGrad = ctx.createLinearGradient(0, hToY(1.0), 0, hToY(0.45));
+      snowGrad.addColorStop(0, '#f0f7ff');
+      snowGrad.addColorStop(0.55, '#cfe3f7');
+      snowGrad.addColorStop(1, '#9abde0');
+      ctx.fillStyle = snowGrad;
       ctx.fill();
       ctx.lineWidth = 1.8;
-      ctx.strokeStyle = '#99c9f0';
+      ctx.strokeStyle = '#8ec0eb';
       ctx.stroke();
+
+      // 3) Frisos sutis no gelo inferior para dar sensação de relevo facetado
+      ctx.strokeStyle = 'rgba(130, 185, 240, 0.22)';
+      ctx.lineWidth = 1.2;
+      for (let u = 0.8; u < 13.6; u += 1.1) {
+        const hTop = interpPoly(map.topPoly, u, map.widthU) - 0.22;
+        ctx.beginPath();
+        ctx.moveTo(uToX(u), hToY(hTop));
+        ctx.lineTo(uToX(u + 0.35), hToY(hTop - 0.28));
+        ctx.lineTo(uToX(u - 0.15), hToY(0.02));
+        ctx.stroke();
+      }
     }
   }
 };
@@ -609,7 +640,7 @@ function drawMap(activeRes) {
 
   if (map.drawOverlay) map.drawOverlay(mCtx, uToX, hToY, map);
 
-  // Morro trapezoidal opcional (ex: centro do Meta Mine A)
+  // Morro trapezoidal opcional (centro do Meta Mine A)
   if (map.trapezoid) {
     const tr = map.trapezoid;
     mCtx.beginPath();
@@ -648,7 +679,7 @@ function drawMap(activeRes) {
 
   // Linhas divisórias verticais dos blocos
   mCtx.strokeStyle = map.gridColor;
-  mCtx.lineWidth = 1.5;
+  mCtx.lineWidth = 1.4;
   for (let k = 1; k < map.widthU; k++) {
     const x = uToX(k);
     const yT = (state.mapId === 'metamine_a' && k === 7)
@@ -661,45 +692,12 @@ function drawMap(activeRes) {
     mCtx.stroke();
   }
 
-  // Referências visuais simplificadas (landmarks)
-  if (map.landmarks && map.landmarks.length) {
-    mCtx.save();
-    mCtx.font = '700 9px system-ui, sans-serif';
-    mCtx.textAlign = 'center';
-    for (const lm of map.landmarks) {
-      const x = uToX(lm.u);
-      const y = hToY(lm.h);
-      mCtx.fillStyle = lm.color || '#c9d1d9';
-
-      if (lm.type === 'rect') {
-        mCtx.fillRect(x - 5, y - 5, 10, 10);
-      } else if (lm.type === 'tri') {
-        mCtx.beginPath();
-        mCtx.moveTo(x, y - 6);
-        mCtx.lineTo(x - 6, y + 5);
-        mCtx.lineTo(x + 6, y + 5);
-        mCtx.closePath();
-        mCtx.fill();
-      } else {
-        mCtx.beginPath();
-        mCtx.arc(x, y, 4.5, 0, Math.PI * 2);
-        mCtx.fill();
-      }
-
-      if (lm.label) {
-        mCtx.fillStyle = 'rgba(230, 237, 243, 0.85)';
-        mCtx.fillText(lm.label, x, y + 15);
-      }
-    }
-    mCtx.restore();
-  }
-
   // Rótulos 1..widthU acima de cada bloco
   mCtx.font = '700 17px system-ui, sans-serif';
   mCtx.textAlign = 'center';
   for (let b = 1; b <= map.widthU; b++) {
     const uMid = b - 0.5;
-    const hRef = Math.max(getSurfaceH(uMid), 0.76);
+    const hRef = Math.max(getSurfaceH(uMid), 0.78);
     mCtx.fillStyle = (b === 7 || b === 8) ? map.labelCenterColor : map.labelColor;
     mCtx.fillText(String(b), uToX(uMid), hToY(hRef) - 18);
   }
