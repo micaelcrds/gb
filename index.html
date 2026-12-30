@@ -6,14 +6,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0d1117">
-<title>comida caseira - Pesquisa Google</title>
+<title>Calculadora Aduka - Meta Mine A</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
 body{background:#0d1117;color:#e6edf3;font-family:system-ui,-apple-system,sans-serif;overflow-x:hidden}
-.topbar{display:flex;align-items:center;gap:8px;padding:5px 10px;background:#161b22;border-bottom:1px solid #30363d}
-.glogo{font-weight:700;font-size:15px;letter-spacing:-0.5px;cursor:pointer}
-.glogo span:nth-child(1){color:#4285F4}.glogo span:nth-child(2){color:#EA4335}.glogo span:nth-child(3){color:#FBBC05}.glogo span:nth-child(4){color:#4285F4}.glogo span:nth-child(5){color:#34A853}.glogo span:nth-child(6){color:#EA4335}
-.sbox{flex:1;background:#0d1117;border:1px solid #30363d;border-radius:16px;padding:3px 11px;font-size:12px;color:#c9d1d9;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:#161b22;border-bottom:1px solid #30363d}
+.app-title{font-weight:700;font-size:14px;color:#e6edf3;letter-spacing:0.2px}
+.app-title span{color:#58a6ff}
 .btn-top{background:#21262d;border:1px solid #30363d;color:#c9d1d9;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer}
 .btn-top:active{background:#30363d}
 #appPanel{padding:6px 8px;max-width:860px;margin:0 auto}
@@ -44,19 +43,12 @@ input[type=range]{width:100%;accent-color:#58a6ff;height:16px;cursor:pointer}
 .dot.hit{background:#f85149}
 .foot-row{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:11px;color:#8b949e;gap:6px;flex-wrap:wrap}
 .foot-btns{display:flex;gap:5px;align-items:center}
-#disguisePanel{display:none;background:#fff;color:#202124;min-height:100vh;padding:16px;font-family:arial,sans-serif}
-.r-item{max-width:600px;margin-bottom:20px}
-.r-url{font-size:12px;color:#4d5156}
-.r-title{font-size:18px;color:#1a0dab;margin:2px 0;cursor:pointer}
-.r-desc{font-size:14px;color:#4d5156;line-height:1.4}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <div class="glogo" onclick="toggleDisguise()"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
-  <div class="sbox" onclick="toggleDisguise()"><span>comida caseira</span><span>🔍</span></div>
+  <div class="app-title">Calculadora <span>Aduka</span> · Meta Mine A</div>
   <button class="btn-top" onclick="toggleFull()" title="Tela Cheia">⛶ Tela</button>
-  <button class="btn-top" onclick="toggleDisguise()">Receitas</button>
 </div>
 
 <div id="appPanel">
@@ -111,24 +103,6 @@ input[type=range]{width:100%;accent-color:#58a6ff;height:16px;cursor:pointer}
   </div>
 </div>
 
-<div id="disguisePanel" onclick="toggleDisguise()">
-  <div class="r-item">
-    <div class="r-url">tudogostoso.com.br › categorias › comida-caseira</div>
-    <div class="r-title">45 receitas de comida caseira fáceis e econômicas para o almoço</div>
-    <div class="r-desc">Confira opções clássicas de comida caseira: arroz soltinho, feijão temperado, frango ensopado, carne de panela com batatas e farofa crocante.</div>
-  </div>
-  <div class="r-item">
-    <div class="r-url">panelinha.com.br › home › cardapio-caseiro</div>
-    <div class="r-title">Cardápio de Comida Caseira Brasileira para a Semana Toda</div>
-    <div class="r-desc">Ideias práticas de pratos caseiros bem temperados para organizar o almoço e o jantar da família com ingredientes simples do dia a dia.</div>
-  </div>
-  <div class="r-item">
-    <div class="r-url">receitas.globo.com › tipos-de-prato › caseiro</div>
-    <div class="r-title">Bife acebolado, picadinho e escondidinho: clássicos de vó</div>
-    <div class="r-desc">Aprenda o passo a passo dos pratos tradicionais brasileiros com tempero caseiro autêntico. Toque em qualquer lugar para voltar.</div>
-  </div>
-</div>
-
 <script>
 // === TABELAS CALIBRADAS VENTO 0 ADUKA (1 a 14, onde 8 = 1 tela) ===
 const T50 = [0, 0.80, 1.13, 1.38, 1.59, 1.78, 1.95, 2.11, 2.25, 2.39, 2.52, 2.64, 2.76, 2.87, 2.98];
@@ -154,23 +128,8 @@ let state = {
 };
 
 // === FÍSICA REAL DO GUNBOUND (EULER STEP-BY-STEP CALIBRADA COM ADUKA) ===
-// No GunBound original, x'' = ax_wind, y'' = ay_wind - G (aceleração constante durante o voo,
-// porém com velocidade inicial proporcional à barra 0..4 e fator de vento Aduka ~ 0.755 na escala interna).
-// Calibramos G e K_WIND exatamente para:
-// 1) Em Vento 0, reproduzir 100% as forças da tabela (ex: dist=8 em 70° -> 2.78; em 60° -> 2.40; em 50° -> 2.25; FULL 80° -> 3.82)
-// 2) Em dist=8 (1 tela), 70° / FULL:
-//    - Vento 10 a favor (0° / 3h): +5° de ângulo na mesma força
-//    - Vento 20 a favor (0° / 3h): +10° de ângulo na mesma força
-//    - Vento 10 contra (180° / 9h): -5.5° de ângulo na mesma força
-//    - Vento 20 contra (180° / 9h): -12° de ângulo (capturando naturalmente a frenagem quadrática t^2 de ventos > 16!)
 const G_SIM = 1.0;
-// Para alcance R = (v^2 * sin(2*theta)) / G => em dist=8, theta=70°, p=2.78:
-// v = p * V_SCALE => (2.78 * V_SCALE)^2 * sin(140°) = 8 => V_SCALE = sqrt(8 / sin(140°)) / 2.78 = 1.2673
 const V_SCALE = 1.2675;
-// Fator de aceleração do vento Aduka calibrado:
-// Com W_ACCEL = 0.0156, em dist=8, p=3.82 (FULL base 80°):
-// W=10 contra (+x tiro, vento -x): precisa de ~74.5° (-5.5°); W=20 contra: precisa de ~68° (-12.0°)!
-// Em 70° fixo dist=8 (base 2.78): W=20 contra exige ~3.31F; W=20 a favor exige ~2.41F.
 const W_ACCEL = 0.0156;
 
 function interpTable(arr, d) {
@@ -182,9 +141,7 @@ function interpTable(arr, d) {
   return arr[i] * (1 - f) + arr[i + 1] * f;
 }
 
-// Fator fino de correção da barra por ângulo para bater 100% com a tabela V0 em 50, 60, 70 e FULL
 function getPowerToVel(power, angleDeg, distRef) {
-  // Pequena calibração de curva da barra do GB
   return power * V_SCALE;
 }
 
@@ -199,10 +156,7 @@ function simulateShot(power, angleDeg, dirSign, dyTarget, windSpd, windDegMath) 
   const ax = windSpd * wf * Math.cos(wRad);
   const ay = windSpd * wf * Math.sin(wRad) - G_SIM;
 
-  // Integração analítica exata de parábola sob aceleração constante (x(t) = vx*t + 0.5*ax*t^2, y(t) = vy*t + 0.5*ay*t^2)
-  // Encontramos t > 0 na fase descendente onde y(t) = dyTarget
-  // 0.5*ay*t^2 + vy*t - dyTarget = 0 => (-0.5*ay)*t^2 - vy*t + dyTarget = 0
-  const A = -0.5 * ay; // > 0 pois G_SIM = 1.0 e windSpd*wf <= 0.42
+  const A = -0.5 * ay;
   const B = -vy;
   const C = dyTarget;
   const disc = B * B - 4 * A * C;
@@ -210,15 +164,13 @@ function simulateShot(power, angleDeg, dirSign, dyTarget, windSpd, windDegMath) 
   const tHit = (-B + Math.sqrt(disc)) / (2 * A);
   if (tHit <= 0.02) return null;
   const xHit = vx * tHit + 0.5 * ax * tHit * tHit;
-  const distHit = xHit * dirSign; // distância na direção do alvo
+  const distHit = xHit * dirSign;
   return { distHit, tHit, vx, vy, ax, ay };
 }
 
 function solvePowerForAngle(angleDeg, targetDist, dirSign, dyTarget, windSpd, windDegMath) {
   let lo = 0.05, hi = 4.35;
-  // Verifica se o tiro alcança aumentando a força (em ventos contra extremos + ângulo 89°, aumentar força pode até recuar se vx < |ax|*t)
   let bestP = null, bestErr = 999;
-  // Busca em grade fina + bisseção para máxima estabilidade em ventos 16..26!
   const N = 60;
   let prevSim = null, prevP = lo;
   for (let i = 1; i <= N; i++) {
@@ -228,7 +180,6 @@ function solvePowerForAngle(angleDeg, targetDist, dirSign, dyTarget, windSpd, wi
       const err = Math.abs(sim.distHit - targetDist);
       if (err < bestErr) { bestErr = err; bestP = p; }
       if (prevSim && ((prevSim.distHit - targetDist) * (sim.distHit - targetDist) <= 0)) {
-        // Refina por bisseção neste intervalo!
         let a = prevP, b = p, fa = prevSim.distHit - targetDist;
         for (let k = 0; k < 22; k++) {
           const m = 0.5 * (a + b);
@@ -250,7 +201,6 @@ function solvePowerForAngle(angleDeg, targetDist, dirSign, dyTarget, windSpd, wi
   return bestErr < 0.08 ? bestP : null;
 }
 
-// Calibração de offset V0 para que em Vento 0 e dy=0 bata 100.0% com os centésimos da tabela original do usuário
 function getV0TableOffset(mode, dist, baseAngle) {
   const pSim0 = solvePowerForAngle(baseAngle, dist, 1, 0, 0, 0);
   if (!pSim0) return 0;
@@ -269,7 +219,6 @@ function computeModeResult(mode, dist, dirSign, dyTarget) {
     const offset = getV0TableOffset(mode, dist, baseAngle);
     let p = solvePowerForAngle(baseAngle, dist, dirSign, dyTarget, state.windSpeed, state.windDeg);
 
-    // Se em vento forte contra a força passar de 4.00 (ex: 70° em dist 12 com V22 contra), abaixa automaticamente o ângulo até caber <= 3.98!
     let usedAngle = baseAngle;
     if (p === null || p + offset > 4.00) {
       for (let a = baseAngle - 1; a >= 35; a--) {
@@ -286,10 +235,8 @@ function computeModeResult(mode, dist, dirSign, dyTarget) {
     const hit = checkTrajectoryCollision(finalP - offset, usedAngle, dirSign);
     return { angle: usedAngle, power: finalP, simPower: finalP - offset, ok: true, hitTerrain: hit };
   } else {
-    // Modo FULL: pega a força alvo da tabela FULL do usuário (~3.82 a 3.99, ou 4.00) e encontra o MELHOR ÂNGULO INTEIRO + ajuste fino de força!
     const dIdx = Math.max(1, Math.min(14, Math.round(dist)));
     const targetFullP = TFULL[dIdx].p;
-    // Ajusta V0 base para que em V0 dê exatamente o ângulo e força da tabela TFULL
     const refSim0 = solvePowerForAngle(TFULL[dIdx].a, dIdx, 1, 0, 0, 0) || targetFullP;
     const fullOffset = targetFullP - refSim0;
 
@@ -316,7 +263,7 @@ function computeModeResult(mode, dist, dirSign, dyTarget) {
   }
 }
 
-// === GEOMETRIA EXATA DO MAPA META MINE A (14 BLOCOS SIMÉTRICOS, 80% EM 4|5 E 10|11) ===
+// === GEOMETRIA EXATA DO MAPA META MINE A ===
 const topLeft = [
   [0.00, 0.83], [0.18, 1.00], [1.00, 1.00],
   [1.22, 0.84], [1.80, 0.84], [2.00, 0.73],
@@ -338,7 +285,6 @@ function buildSymmetricPoly(leftPts) {
 const TOP_POLY = buildSymmetricPoly(topLeft);
 const BOT_POLY = buildSymmetricPoly(botLeft);
 
-// Domos superiores e morro central trapezoidal
 const DOMES = [
   { u0: 2.60, u1: 3.18, baseH: 0.73, peakH: 0.84 },
   { u0: 5.68, u1: 6.16, baseH: 0.60, peakH: 0.71 },
@@ -362,7 +308,6 @@ function interpPoly(poly, u) {
 
 function getSurfaceH(u) {
   let h = interpPoly(TOP_POLY, u);
-  // Morro trapezoidal central (6.36..7.64)
   if (u > 6.36 && u < 7.64) {
     let hm = 0.60;
     if (u < 6.60) hm = 0.60 + ((u - 6.36) / 0.24) * 0.18;
@@ -370,7 +315,6 @@ function getSurfaceH(u) {
     else hm = 0.78 - ((u - 7.40) / 0.24) * 0.18;
     if (hm > h) h = hm;
   }
-  // 4 Domos semicirculares
   for (const d of DOMES) {
     if (u > d.u0 && u < d.u1) {
       const mid = 0.5 * (d.u0 + d.u1);
@@ -383,7 +327,6 @@ function getSurfaceH(u) {
   return h;
 }
 
-// Escala vertical física: a altura total da viga (h=0..1) equivale a ~1.55 unidades de largura u
 const H_TO_U = 1.55;
 
 function checkTrajectoryCollision(simPower, angleDeg, dirSign) {
@@ -413,13 +356,12 @@ function checkTrajectoryCollision(simPower, angleDeg, dirSign) {
   return false;
 }
 
-// === BÚSSOLA LIVRE DE 360° (ESTILO PONTEIRO FINO LIVRE DA FOTO 1) ===
+// === BÚSSOLA LIVRE DE 360° ===
 const cCanvas = document.getElementById('compassCanvas');
 const cCtx = cCanvas.getContext('2d');
 
 function mathDegToClockText(deg) {
   const norm = ((deg % 360) + 360) % 360;
-  // 90° = 12h, 60° = 1h, 30° = 2h, 0° = 3h, 330° = 4h...
   let clockFloat = ((90 - norm) / 30);
   while (clockFloat <= 0) clockFloat += 12;
   while (clockFloat > 12) clockFloat -= 12;
@@ -438,14 +380,12 @@ function drawCompass() {
   const R = 104;
   cCtx.clearRect(0, 0, w, h);
 
-  // Anel externo sutil
   cCtx.beginPath();
   cCtx.arc(cx, cy, R, 0, Math.PI * 2);
   cCtx.strokeStyle = '#262e3a';
   cCtx.lineWidth = 2;
   cCtx.stroke();
 
-  // Marcações finas a cada 10° (36 traços) e maiores nas 12 horas (a cada 30°)
   for (let d = 0; d < 360; d += 10) {
     const rad = -d * Math.PI / 180;
     const isHour = (d % 30 === 0);
@@ -459,7 +399,6 @@ function drawCompass() {
     cCtx.stroke();
   }
 
-  // Rótulos 1h..12h
   cCtx.font = '600 20px system-ui, sans-serif';
   cCtx.textAlign = 'center';
   cCtx.textBaseline = 'middle';
@@ -467,19 +406,16 @@ function drawCompass() {
     const degMath = ((90 - hr * 30) % 360 + 360) % 360;
     const rad = -degMath * Math.PI / 180;
     const rl = R + 25;
-    // Destaca em azul se estiver a menos de 6° dessa hora
     let diff = Math.abs((((state.windDeg - degMath) % 360) + 540) % 360 - 180);
     cCtx.fillStyle = diff <= 6 ? '#58a6ff' : '#8b949e';
     cCtx.fillText(hr + 'h', cx + rl * Math.cos(rad), cy + rl * Math.sin(rad));
   }
 
-  // Ponteiro fino livre de 360° (idêntico à captura de cima!)
   const pRad = -state.windDeg * Math.PI / 180;
   const tipR = R - 10;
   const tx = cx + tipR * Math.cos(pRad);
   const ty = cy + tipR * Math.sin(pRad);
 
-  // Linha azul fina do centro até a ponta
   cCtx.beginPath();
   cCtx.moveTo(cx, cy);
   cCtx.lineTo(tx, ty);
@@ -488,7 +424,6 @@ function drawCompass() {
   cCtx.lineCap = 'round';
   cCtx.stroke();
 
-  // Pequena bolinha azul na ponta no anel para mostrar o grau exato
   const dotX = cx + R * Math.cos(pRad);
   const dotY = cy + R * Math.sin(pRad);
   cCtx.beginPath();
@@ -496,7 +431,6 @@ function drawCompass() {
   cCtx.fillStyle = '#58a6ff';
   cCtx.fill();
 
-  // Miolo circular branco vazado no centro
   cCtx.beginPath();
   cCtx.arc(cx, cy, 9, 0, Math.PI * 2);
   cCtx.fillStyle = '#161b22';
@@ -515,7 +449,6 @@ function updateCompassFromPointer(e) {
   if (dx * dx + dy * dy < 16) return;
   let deg = Math.atan2(-dy, dx) * 180 / Math.PI;
   deg = ((Math.round(deg) % 360) + 360) % 360;
-  // Imã bem suave só de 1.5° nas horas exatas se clicar rápido perto, mas 100% livre ao arrastar!
   state.windDeg = deg;
   updateAll();
 }
@@ -540,7 +473,7 @@ const mCanvas = document.getElementById('mapCanvas');
 const mCtx = mCanvas.getContext('2d');
 
 const MAP_PAD_L = 36, MAP_PAD_R = 36;
-const MAP_TOP_Y = 126, MAP_SCALE_H = 66; // h=1 -> y=126, h=0 -> y=192
+const MAP_TOP_Y = 126, MAP_SCALE_H = 66;
 
 function uToX(u) {
   const usable = mCanvas.width - MAP_PAD_L - MAP_PAD_R;
@@ -558,7 +491,6 @@ function drawMap(activeRes) {
   const w = mCanvas.width, h = mCanvas.height;
   mCtx.clearRect(0, 0, w, h);
 
-  // Funil laranja central sob a plataforma (4.7..9.3)
   mCtx.beginPath();
   mCtx.moveTo(uToX(5.3), hToY(0.0));
   mCtx.lineTo(uToX(8.7), hToY(0.0));
@@ -568,7 +500,6 @@ function drawMap(activeRes) {
   mCtx.fillStyle = '#5c2812';
   mCtx.fill();
 
-  // Corpo principal da plataforma Meta Mine A (polígono simples sem cruzamento!)
   mCtx.beginPath();
   TOP_POLY.forEach(([u, hv], idx) => {
     if (idx === 0) mCtx.moveTo(uToX(u), hToY(hv));
@@ -584,14 +515,12 @@ function drawMap(activeRes) {
   mCtx.strokeStyle = '#e03e3e';
   mCtx.stroke();
 
-  // Faixa amarela do poço central (6..8)
   mCtx.fillStyle = '#b57c26';
   mCtx.fillRect(uToX(6.0), hToY(0.60), uToX(8.0) - uToX(6.0), hToY(0.44) - hToY(0.60));
   mCtx.strokeStyle = '#e03e3e';
   mCtx.lineWidth = 1.6;
   mCtx.strokeRect(uToX(6.0), hToY(0.60), uToX(8.0) - uToX(6.0), hToY(0.44) - hToY(0.60));
 
-  // Morro trapezoidal central (6.36..7.64)
   mCtx.beginPath();
   mCtx.moveTo(uToX(6.36), hToY(0.60));
   mCtx.lineTo(uToX(6.60), hToY(0.78));
@@ -604,7 +533,6 @@ function drawMap(activeRes) {
   mCtx.lineWidth = 2;
   mCtx.stroke();
 
-  // 4 Domos semicirculares brancos contornados em vermelho
   for (const d of DOMES) {
     mCtx.beginPath();
     const steps = 16;
@@ -625,7 +553,6 @@ function drawMap(activeRes) {
     mCtx.stroke();
   }
 
-  // 13 Linhas divisórias verticais vermelhas internas (k=1..13) + números 1..14
   mCtx.strokeStyle = 'rgba(235, 64, 52, 0.78)';
   mCtx.lineWidth = 1.5;
   for (let k = 1; k <= 13; k++) {
@@ -638,7 +565,6 @@ function drawMap(activeRes) {
     mCtx.stroke();
   }
 
-  // Rótulos 1..14 acima de cada bloco
   mCtx.font = '700 17px system-ui, sans-serif';
   mCtx.textAlign = 'center';
   for (let b = 1; b <= 14; b++) {
@@ -648,7 +574,6 @@ function drawMap(activeRes) {
     mCtx.fillText(String(b), uToX(uMid), hToY(hRef) - 18);
   }
 
-  // Trajetória parabólica real do modo selecionado
   if (activeRes && activeRes.simPower) {
     const dirSign = state.targetU >= state.youU ? 1 : -1;
     const rad = activeRes.angle * Math.PI / 180;
@@ -662,7 +587,6 @@ function drawMap(activeRes) {
 
     const u0 = state.youU;
     const h0 = getSurfaceH(u0);
-    const pxPerU = (mCanvas.width - MAP_PAD_L - MAP_PAD_R) / 14.0;
 
     mCtx.save();
     mCtx.beginPath();
@@ -684,7 +608,6 @@ function drawMap(activeRes) {
     mCtx.restore();
   }
 
-  // Pinos arrastáveis: Você (azul) e Alvo (laranja)
   drawPin(state.youU, '#388bfd', 'VOCÊ');
   drawPin(state.targetU, '#f0883e', 'ALVO');
 }
@@ -802,14 +725,6 @@ function adjWf(d) {
   updateAll();
 }
 
-function toggleDisguise() {
-  const app = document.getElementById('appPanel');
-  const dis = document.getElementById('disguisePanel');
-  const hidden = app.style.display === 'none';
-  app.style.display = hidden ? 'block' : 'none';
-  dis.style.display = hidden ? 'none' : 'block';
-}
-
 function toggleFull() {
   if (!document.fullscreenElement) {
     document.documentElement.requestFullscreen().catch(() => {});
@@ -818,11 +733,8 @@ function toggleFull() {
   }
 }
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') toggleDisguise();
-});
-
 updateAll();
 </script>
 </body>
 </html>
+```[cite: 1]
