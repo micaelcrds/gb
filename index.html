@@ -54,6 +54,7 @@ input[type=range]{width:100%;accent-color:#58a6ff;height:16px;cursor:pointer}
     <select id="mapSelect" class="map-select" onchange="changeMap(this.value)">
       <option value="metamine_a">Meta Mine A</option>
       <option value="miramo_a">Miramo Town A</option>
+      <option value="seaofhero_b">Sea Of Hero B</option>
     </select>
   </div>
   <button class="btn-top" onclick="toggleFull()" title="Tela Cheia">⛶ Tela</button>
@@ -264,7 +265,46 @@ const MAPS = {
         ctx.stroke();
       }
     }
-  }
+  seaofhero_b: {
+    name: 'Sea Of Hero B',
+    widthU: 14,
+    hToU: 1.55,
+    // Muralha simétrica de tijolos (base da ponte)
+    topPoly: buildSymmetricPoly([
+      [0.00, 0.42], [0.95, 0.56], [2.45, 0.56],
+      [2.65, 0.56], [5.85, 0.56], [7.00, 0.56]
+    ], 14),
+    botPoly: buildSymmetricPoly([
+      [0.00, 0.10], [1.40, 0.02], [2.70, 0.02],
+      [3.30, 0.14], [4.90, 0.14], [5.50, 0.02], [7.00, 0.02]
+    ], 14),
+    fillStyle: '#b8cc82',
+    strokeStyle: '#4a5a2b',
+    gridColor: 'rgba(74, 90, 43, 0.55)',
+    labelColor: '#d2f0a0',
+    labelCenterColor: '#ffd166',
+    // As 3 torres cônicas tratadas como obstáculos reais de colisão
+    domes: [
+      { u0: 2.55, u1: 3.95, baseH: 0.56, peakH: 1.52, fill: '#f2b179' }, // Torre esquerda (laranja)
+      { u0: 6.30, u1: 7.70, baseH: 0.56, peakH: 1.48, fill: '#a9d98c' }, // Torre central (verde)
+      { u0: 10.05, u1: 11.45, baseH: 0.56, peakH: 1.52, fill: '#f2b179' } // Torre direita (laranja)
+    ],
+    trapezoid: null,
+    drawUnder: (ctx, uToX, hToY) => {
+      // Bases cilíndricas das 3 torres
+      ctx.fillStyle = '#5c6bc0';
+      ctx.fillRect(uToX(2.65), hToY(0.56), uToX(3.85) - uToX(2.65), hToY(-0.08) - hToY(0.56));
+      ctx.fillRect(uToX(6.40), hToY(0.56), uToX(7.60) - uToX(6.40), hToY(-0.08) - hToY(0.56));
+      ctx.fillRect(uToX(10.15), hToY(0.56), uToX(11.35) - uToX(10.15), hToY(-0.08) - hToY(0.56));
+    },
+    drawOverlay: (ctx, uToX, hToY) => {
+      // Faixa decorativa na base das torres (efeito anel)
+      ctx.fillStyle = '#c49aa8';
+      ctx.fillRect(uToX(2.58), hToY(0.62), uToX(3.92) - uToX(2.58), hToY(0.50) - hToY(0.62));
+      ctx.fillRect(uToX(6.33), hToY(0.62), uToX(7.67) - uToX(6.33), hToY(0.50) - hToY(0.62));
+      ctx.fillRect(uToX(10.08), hToY(0.62), uToX(11.42) - uToX(10.08), hToY(0.50) - hToY(0.62));
+    }
+  },
 };
 
 // Estado
